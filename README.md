@@ -13,7 +13,7 @@
 - **本项目的源代码与自编文档**：采用 [LICENSE](LICENSE) 中的 **MIT-NC（MIT License with Non-Commercial Restriction）**——在 MIT 许可基础上增加**仅限非商业用途**限制：个人学习、课堂练习、非营利研究可自由使用、修改与再分发；**未经著作权人书面许可不得商用**（不得售卖软件/衍生品、付费托管或 SaaS、付费课程捆绑、商业化集成等）。
 - 注意：MIT-NC 不是 OSI 认证的开源许可证（OSI 不允许歧视商业用途），属于「源码公开 / 非商业使用」（source-available, non-commercial）。GitHub 仓库的 License 识别通常会显示为 `Other`，属正常现象。
 - **第三方美术素材不随 MIT-NC 授权**：`web/assets/` 下 10 张 WebP 人物/场景裁切图与 `QA截图/` 来自参考视频 `BV1rpUVzyENc` 的画面裁切，权利归原权利人所有，**不受本 LICENSE 授权、也不允许商业使用**。详细说明见 `web/assets/ASSETS.md`。若要商用或长期公开运营，请先替换为已授权原创美术（替换方法见第 7 节）。
-- 直接使用现成版本：到 GitHub 仓库的 [Releases](https://github.com/ap1529921128-design/exam-duel/releases) 下载 `粉衣少女挑战做题王-单文件版.html` 即可双击直玩；需要本机文件夹建 Wiki 等功能则下载 `粉衣少女挑战做题王-v1.0.0.zip` 解压后用 `启动游戏.cmd`。
+- 直接使用现成版本：到 GitHub 仓库的 [Releases](https://github.com/ap1529921128-design/exam-duel/releases/tag/v1.0.0) 下载附件 `exam-duel-single-file.html`（原名 `粉衣少女挑战做题王-单文件版.html`，改名仅为避免 GitHub 剥除中文附件名）即可双击直玩；需要本机文件夹建 Wiki 等功能则下载 `exam-duel-v1.0.0.zip` 解压后用 `启动游戏.cmd`。
 - 本地重新构建发行产物：
 
 ```powershell
