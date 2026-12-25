@@ -23,20 +23,15 @@ furnished to do so, subject to the following conditions:
          commercial product or service.
 
 2. Notice Preservation. The above copyright notice and this permission notice
-   (including the Non-Commercial Use Only restriction and the Third-Party
-   Materials exclusion below) shall be included in all copies or substantial
-   portions of the Software.
+   (including the Non-Commercial Use Only restriction) shall be included in
+   all copies or substantial portions of the Software.
 
-3. Third-Party Materials Exclusion. Third-party materials bundled in this
-   repository or its release archives are NOT licensed under this license and
-   remain under the rights and restrictions of their respective rights
-   holders. This includes, without limitation, the ten .webp character and
-   background images under web/assets/ (cropped from the third-party video
-   BV1rpUVzyENc; see web/assets/ASSETS.md) and screenshots in QA截图/ that
-   contain those images. Those materials are provided solely for internal
-   review and testing; you must obtain authorization from the original rights
-   holders or replace them with properly licensed assets before any public
-   commercial or long-term distribution.
+3. Original Artwork Coverage. All character and background illustrations in
+   web/assets/ (the .webp images and ASSETS.md documentation) and the QA
+   screenshots in QA截图/ are original AI-generated artwork and screenshots
+   created for this project from scratch, not cropped from third-party videos.
+   They are part of the Software and are covered by this MIT-NC license under
+   the same non-commercial terms.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
@@ -53,9 +48,9 @@ SOFTWARE.
    个人学习、课堂练习、非营利教学/研究可自由使用、复制、修改与再分发。
    未经著作权人事先书面许可，禁止任何形式的商业使用（售卖软件或衍生品、
    付费托管/SaaS、打包进付费课程或商业化产品等）。
-2. 复制或分发本项目自有代码时，必须保留上方版权信息与完整协议条款。
-3. 第三方素材（尤其是 web/assets/ 下取自第三方视频 BV1rpUVzyENc 的 10 张
-   WebP 截图裁切，以及包含这些画面的 QA截图/）不随本协议授权，版权仍归原
-   权利人所有，仅供内部评审测试使用。公开发布或商用前请取得授权或替换为
-   已授权原创素材。
+2. 复制或分发本项目时，必须保留上方版权信息与完整协议条款。
+3. 原创美术说明：web/assets/ 下的全部人物立绘与场景插画（.webp 及 ASSETS.md）
+   和 QA截图/ 中的截图，均为围绕本项目原创角色全新绘制的 AI 插画与软件运行
+   实拍截图，不截取自任何第三方视频，随本项目统一按本 MIT-NC 协议授权（同样
+   仅限非商业用途）。
 4. 软件按「现状」提供，不附带任何明示或默示担保。

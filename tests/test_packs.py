@@ -240,7 +240,7 @@ class PackTests(unittest.TestCase):
                 self.assertTrue(3 <= len(ch['intro']) <= 4)
                 for line in ch['intro']:
                     self.assertIn(line['side'], ('girl', 'boss', 'narrator'))
-                    self.assertIn(line['speaker'], ('小桃', '做题王', '旁白'))
+                    self.assertIn(line['speaker'], ('小舟', '做题王', '旁白'))
                     self.assertTrue(30 <= len(line['text']) <= 75, (len(line['text']), line['text']))
                 self.assertEqual(len(ch['winLines']), 2)
                 self.assertEqual(len(ch['loseLines']), 2)

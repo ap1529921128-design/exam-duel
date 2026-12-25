@@ -1,4 +1,4 @@
-"""把《粉衣少女挑战做题王》打包成一个可直接双击打开的单文件 HTML。
+"""把《挑战做题王》打包成一个可直接双击打开的单文件 HTML。
 
 原理：
 * 内嵌 Pyodide 0.26.4（CPython 3.12 + SQLite）与全部 Python 题库/判分模块，
@@ -29,7 +29,7 @@ import urllib.request
 ROOT = Path(__file__).resolve().parent.parent
 PYODIDE_VERSION = '0.26.4'
 PYODIDE_CDN = f'https://cdn.jsdelivr.net/npm/pyodide@{PYODIDE_VERSION}/'
-BUILD_VERSION = '1.0.0'
+BUILD_VERSION = '1.1.0'
 
 # 文件名 -> (字节数, sha256, 浏览器 MIME)
 PYODIDE_FILES = {
@@ -397,7 +397,7 @@ def collect_assets(web_dir):
             continue
         key = path.relative_to(web_dir).as_posix()
         assets[key] = f'data:{mime};base64,' + base64.b64encode(path.read_bytes()).decode('ascii')
-    for required in ('assets/icon.svg', 'assets/characters/girl-neutral.webp', 'assets/bg/classroom-night.webp'):
+    for required in ('assets/icon.svg', 'assets/characters/hero-neutral.webp', 'assets/bg/classroom-night.webp'):
         if required not in assets:
             raise RuntimeError(f'缺少内嵌素材：{required}')
     return assets
@@ -450,9 +450,9 @@ def default_pyodide_dir():
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description='打包粉衣少女挑战做题王为单个可直接双击的 HTML')
+    parser = argparse.ArgumentParser(description='打包挑战做题王为单个可直接双击的 HTML')
     parser.add_argument('--pyodide-dir', type=Path, default=None, help='Pyodide 0.26.4 六个文件所在目录')
-    parser.add_argument('--out', type=Path, default=ROOT / 'dist' / '粉衣少女挑战做题王-单文件版.html')
+    parser.add_argument('--out', type=Path, default=ROOT / 'dist' / '挑战做题王-单文件版.html')
     parser.add_argument('--download', action='store_true', help='缺失时从 jsDelivr 官方 Pyodide 包下载并校验 SHA256')
     args = parser.parse_args(argv)
     pyodide_dir = args.pyodide_dir or default_pyodide_dir()

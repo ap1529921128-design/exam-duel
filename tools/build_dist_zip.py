@@ -1,11 +1,11 @@
-"""生成外发压缩包 dist/粉衣少女挑战做题王-v1.0.0.zip。
+"""生成外发压缩包 dist/挑战做题王-v1.1.0.zip。
 
 硬性排除：
 * 任何 `wiki/`、`raw/` 顶层目录（防止把个人/工作区知识库打进包里）；
 * 任何 `__pycache__`、`*.pyc`、`*.db` / `*.db-wal` / `*.db-shm` / `*.db-journal`；
 * `.port`、`.bak`、`*.explanations.json`、`.wiki-cache.json`、`dist/`、虚拟环境目录。
 
-同时把 `dist/粉衣少女挑战做题王-单文件版.html` 放到压缩包顶层目录，
+同时把 `dist/挑战做题王-单文件版.html` 放到压缩包顶层目录，
 解压后既能双击单个 HTML 直玩，也能用「启动游戏.cmd」跑完整服务端版。
 """
 
@@ -16,9 +16,9 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parent.parent
-ARC_ROOT = '粉衣少女挑战做题王'
-DEFAULT_OUT = ROOT / 'dist' / '粉衣少女挑战做题王-v1.0.0.zip'
-SINGLE_HTML = ROOT / 'dist' / '粉衣少女挑战做题王-单文件版.html'
+ARC_ROOT = '挑战做题王'
+DEFAULT_OUT = ROOT / 'dist' / '挑战做题王-v1.1.0.zip'
+SINGLE_HTML = ROOT / 'dist' / '挑战做题王-单文件版.html'
 
 EXCLUDE_TOP_DIRS = {'dist', 'wiki', 'raw', '.git', '.venv', '.venv-test'}
 EXCLUDE_ANY_DIRS = {'__pycache__', '.git', '.venv', '.venv-test', 'node_modules'}

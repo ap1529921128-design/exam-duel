@@ -1,31 +1,31 @@
-# 粉衣少女挑战做题王
+# 挑战做题王
 
-版本 **v1.0.0** · 2026-12-25 · 开源协议：**MIT-NC（MIT + 非商业使用限制）**
+版本 **v1.1.0** · 2026-12-25 · 开源协议：**MIT-NC（MIT + 非商业使用限制）**
 
 仓库：<https://github.com/ap1529921128-design/exam-duel>
 
-从 `考前复习突击小助手` 独立复制并扩展的单机优先网页游戏。粉色开衫少女「小桃」向班里的「做题王」递出战书：在完整保留的**自习教室**与五题一局的**限时对战**之间形成「自习 → 对决 → 错题回炉 → 再验证」闭环。
+从 `考前复习突击小助手` 独立复制并扩展的单机优先网页游戏。蓝白校服少年「小舟」向班里的「做题王」递出战书：在完整保留的**自习教室**与五题一局的**限时对战**之间形成「自习 → 对决 → 错题回炉 → 再验证」闭环。
 
-> **评审素材限制（重要）**：人物与场景图来自参考视频 `BV1rpUVzyENc`（UP 主 `Xin8a`，画面标注含 AI 生成内容）的纯矩形裁切，刻意避开原片水印、歌词与内嵌字幕，**未做任何去水印/修补**，仅供内部原型与人类开发评审。**公开上线、商用或长期分发前必须替换为已授权原创美术**。原曲 `Red and Blue` 未提取、未使用（音效全部由 Web Audio 实时合成）。完整溯源与构图坐标见 `web/assets/ASSETS.md`，游戏内「素材说明」弹窗与设置页也常驻原文。
+> **原创美术与角色说明（v1.1.0 起）**：全部 10 张人物立绘与场景背景（WebP）均为围绕本作原创角色、在本地离线 AI 模型（ComfyUI + Krea 2 Turbo）全新绘制的**黑白水墨 + 蓝白校服局部上色**漫画风插画，**不截取、不使用任何参考视频的画面帧**。挑战者设定为原创男高中生「小舟」（不含任何女性角色，主动避开早期参考视频中动漫少女形象的第三方 IP 风险）；「做题王」为寸头方框眼镜男高中生原创形象。音效全部由 Web Audio 实时合成。清单与生成说明见 `web/assets/ASSETS.md`，游戏内「素材说明」弹窗也常驻说明。
 
-## 0. 开源协议与第三方素材边界（MIT-NC）
+## 0. 开源协议与素材授权边界（MIT-NC）
 
 - **本项目的源代码与自编文档**：采用 [LICENSE](LICENSE) 中的 **MIT-NC（MIT License with Non-Commercial Restriction）**——在 MIT 许可基础上增加**仅限非商业用途**限制：个人学习、课堂练习、非营利研究可自由使用、修改与再分发；**未经著作权人书面许可不得商用**（不得售卖软件/衍生品、付费托管或 SaaS、付费课程捆绑、商业化集成等）。
 - 注意：MIT-NC 不是 OSI 认证的开源许可证（OSI 不允许歧视商业用途），属于「源码公开 / 非商业使用」（source-available, non-commercial）。GitHub 仓库的 License 识别通常会显示为 `Other`，属正常现象。
-- **第三方美术素材不随 MIT-NC 授权**：`web/assets/` 下 10 张 WebP 人物/场景裁切图与 `QA截图/` 来自参考视频 `BV1rpUVzyENc` 的画面裁切，权利归原权利人所有，**不受本 LICENSE 授权、也不允许商业使用**。详细说明见 `web/assets/ASSETS.md`。若要商用或长期公开运营，请先替换为已授权原创美术（替换方法见第 7 节）。
-- 直接使用现成版本：到 GitHub 仓库的 [Releases](https://github.com/ap1529921128-design/exam-duel/releases/tag/v1.0.0) 下载附件 `exam-duel-single-file.html`（原名 `粉衣少女挑战做题王-单文件版.html`，改名仅为避免 GitHub 剥除中文附件名）即可双击直玩；需要本机文件夹建 Wiki 等功能则下载 `exam-duel-v1.0.0.zip` 解压后用 `启动游戏.cmd`。
+- **原创美术随 MIT-NC 授权**：v1.1.0 已将早期取自参考视频 `BV1rpUVzyENc` 的 10 张截图裁切全部替换为原创 AI 水墨插画，`QA截图/` 也已用新美术重拍。这些原创插画与实拍截图统一随本仓库 [LICENSE](LICENSE) 的 MIT-NC 条款授权（同样仅限非商业用途），不再存在第三方视频截图的授权障碍。历史 `v1.0.0` 版本曾含视频截图，其 Release 下载附件已撤回。
+- 直接使用现成版本：到 GitHub 仓库的 [Releases](https://github.com/ap1529921128-design/exam-duel/releases/tag/v1.1.0) 下载附件 `exam-duel-single-file.html`（对应仓库内 `dist/挑战做题王-单文件版.html`，Release 附件用纯 ASCII 名以避免 GitHub 剥除中文附件名）即可双击直玩；需要本机文件夹建 Wiki 等功能则下载 `exam-duel-v1.1.0.zip` 解压后用 `启动游戏.cmd`。
 - 本地重新构建发行产物：
 
 ```powershell
-py -3.12 -B -X utf8 tools\build_single_html.py --download   # 生成 dist/粉衣少女挑战做题王-单文件版.html
-py -3.12 -B -X utf8 tools\build_dist_zip.py                 # 生成 dist/粉衣少女挑战做题王-v1.0.0.zip
+py -3.12 -B -X utf8 tools\build_single_html.py --download   # 生成 dist/挑战做题王-单文件版.html
+py -3.12 -B -X utf8 tools\build_dist_zip.py                 # 生成 dist/挑战做题王-v1.1.0.zip
 ```
 
 ## 1. 快速启动
 
 ### 方式 A（最省事，推荐）：一个 HTML 双击直开（免 Python、免 CMD）
 
-直接双击 **`dist/粉衣少女挑战做题王-单文件版.html`**（约 9.5 MB），用新版 Chrome 或 Edge 打开即可：
+直接双击 **`dist/挑战做题王-单文件版.html`**（约 11.35 MB），用新版 Chrome 或 Edge 打开即可：
 
 - 内嵌 Python 3.12 + SQLite（Pyodide 0.26.4）、全部题库与判分代码、自习页与全部图片/旗帜资源：**不启动 `18768` 端口、不需要本机 Python、不需要解压或联网下载依赖**。
 - 存档保存在当前浏览器 `file://` 的 IndexedDB（IDBFS）中，刷新或关闭重开仍在；**与 CMD 服务版的 `%LOCALAPPDATA%\ExamDuel\game.db` 互不相通**。换电脑或换浏览器前可在「设置 → 导出存档 JSON」备份。
@@ -64,7 +64,7 @@ py -3.12 -B -X utf8 server.py --open
 - `--port <端口>`：默认 `18768`。若该端口被非本游戏程序占用，会自动挑选 `49152–65535` 备用端口并在数据库旁写 `<db名>.<port>.port` 记录；若已有同一游戏目录+同一 DB 的实例在跑，重复启动会直接复用并打开已有地址。
 - `--db <路径>`：默认 `%LOCALAPPDATA%\ExamDuel\game.db`，**与原助手 `%LOCALAPPDATA%\ExamSprint\personal.db` 完全分离**。
 - `--no-open`（两个 `.cmd` 都支持）：只启动服务不弹浏览器，适合后台或测试。
-- 直接双击源码包里的 `web/index.html`（`file://`）：这是服务端版的离线壳页面，会检测本机 `18768` 服务并跳回服务端地址（未启动时给出启动指引）。**想脱离服务直接双击玩，请用方式 A 的 `dist/粉衣少女挑战做题王-单文件版.html`。**
+- 直接双击源码包里的 `web/index.html`（`file://`）：这是服务端版的离线壳页面，会检测本机 `18768` 服务并跳回服务端地址（未启动时给出启动指引）。**想脱离服务直接双击玩，请用方式 A 的 `dist/挑战做题王-单文件版.html`。**
 - **知识库目录边界**：知识库默认库只读**游戏目录内**的 `wiki/`（`server.py` 里 `WIKI = ROOT / 'wiki'`），**绝不读取项目上一级目录的 `wiki/` 或 `raw/`**，避免所在工作区的私有资料流入游戏。游戏目录内没有 `wiki/` 时不提供默认库（`libraries` 为空）；对战、自习做题与导入试卷、AI、错题等全部功能正常，自习「答后讲解」无库时降级提示暂不可用（`libraryUnavailable`），Wiki 检索显示空库说明。需要本机 Wiki 时，可在服务端版自习页「新建 Wiki」显式选择本机资料文件夹建库/接入（写入本游戏独立 DB 的 `libraries` 表）。
 
 如需 PDF 建 Wiki 功能，建议安装依赖（或在干净 venv 中安装）：
@@ -115,9 +115,9 @@ py -3.12 -m pip install pypdfium2==5.13.0
 ## 4. 目录与架构
 
 ```text
-粉衣少女挑战做题王/
+挑战做题王/                        # GitHub 仓库 exam-duel 克隆目录
 ├─ 游戏方案.md                      # 产品/玩法/剧情/平衡/版权方案
-├─ SDD-粉衣少女挑战做题王.md         # 规格驱动 + 软件设计说明（R01–R18、契约、DoD、变更记录）
+├─ SDD-挑战做题王.md                 # 规格驱动 + 软件设计说明（R01–R18、契约、DoD、变更记录）
 ├─ QA验收报告.md                    # 实测命令、通过数字、缺陷回归、截图目检、未覆盖边界
 ├─ README.md                        # 本文
 ├─ 启动游戏.cmd / 启动助手.cmd        # Windows 一键启动入口
@@ -131,7 +131,7 @@ py -3.12 -m pip install pypdfium2==5.13.0
 ├─ web/
 │  ├─ index.html / duel.js / duel.css   # 游戏大厅、剧情、对战、战绩、设置（单文件版由打包器内联改写）
 │  ├─ study.html / app.js / style.css / wiki.js / explain.js  # 原自习教室
-│  └─ assets/                         # 10 张 WebP 截图裁切（含 ASSETS.md）、24 面 SVG 旗、icon.svg
+│  └─ assets/                         # 10 张原创 AI 水墨 WebP（含 ASSETS.md）、24 面 SVG 旗、icon.svg
 ├─ tests/
 │  ├─ test_duel.py / test_duel_http.py / test_duel_edge.py / test_packs.py / test_ai_bridge.py
 │  ├─ test_sprint.py / test_word.py / test_explain.py / test_wiki.py / test_http.py
@@ -220,8 +220,8 @@ py -3.12 -B -X utf8 tools\sim_balance.py 300
 
 ## 7. 给评审开发者的提示与已知边界
 
-- **截图美术非最终商用资产**：拿到包后请勿直接把当前立绘部署到公网或商用环境；如需替换，保留 `web/assets/ASSETS.md` 中的文件名与尺寸比例（或同步修改 `.portrait-*` 的 `object-position` 类，CSP 禁止内联 `style`）即可平滑替换。
+- **原创立绘平滑替换**：当前立绘与背景全部为原创 AI 水墨插画（MIT-NC 覆盖，允许非商业使用）。如需替换成自己的美术，保留 `web/assets/ASSETS.md` 中的文件名与尺寸比例（或同步修改 `.portrait-*` 的 `object-position` 类，CSP 禁止内联 `style`）即可平滑替换。
 - 严格 CSP（无 `unsafe-inline`）：在 `web/duel.js` 中请继续使用 `h()` 与 `textContent`、`<progress>.value`、CSS class 控制表现，不要写 `innerHTML`、`element.style.*` 或 `onclick=` 属性字符串。
 - 未做真实付费大模型扣费实测（全部以本机 mock HTTP server 与注入 transport 验证协议、超时与回退）；未做实体 iPhone/Android 真机热测（已用 Chrome 设备视口矩阵覆盖 `320×568` 至 `1440×900`）。详见 `QA验收报告.md`。
-- 单文件版 `dist/粉衣少女挑战做题王-单文件版.html`（约 9.5 MB）已用真实 Chrome 在 `file://` 下跑通 5 组 E2E 与截图目检（`tests/browser_single_html.cjs`）。
-- 完整压缩包 `dist/粉衣少女挑战做题王-v1.0.0.zip`（103 个文件，约 15.71 MB）已按第 6 节排除清单生成（内含单文件 HTML 与服务端版全套源码），并从**解压后的副本**重跑单文件直开与服务端启动冒烟。
+- 单文件版 `dist/挑战做题王-单文件版.html`（约 11.35 MB）已用真实 Chrome 在 `file://` 下跑通 5 组 E2E 与截图目检（`tests/browser_single_html.cjs`）。
+- 完整压缩包 `dist/挑战做题王-v1.1.0.zip`（103 个文件，约 18.56 MB）已按第 6 节排除清单生成（内含单文件 HTML 与服务端版全套源码），并从**解压后的副本**重跑单文件直开与服务端启动冒烟。

@@ -28,7 +28,7 @@ const chromium = loadChromium();
 
 const source = path.resolve(__dirname, '..');
 const singleHtml = process.env.SINGLE_HTML_PATH
-  || path.join(source, 'dist', '粉衣少女挑战做题王-单文件版.html');
+  || path.join(source, 'dist', '挑战做题王-单文件版.html');
 const shotDir = process.env.SINGLE_HTML_SHOT_DIR || '';
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'exam-single-html-'));
 

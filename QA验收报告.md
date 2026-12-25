@@ -1,12 +1,13 @@
-# QA 验收报告 · 粉衣少女挑战做题王 v1.0.0（评审版）
+# QA 验收报告 · 挑战做题王 v1.1.0（开源版）
 
-验收日期：2026-12-25　　验收环境：Windows 11 · PowerShell 7.7 · Python 3.12.7 · Node v24.14.0 · Chrome 159.0.8154.113
+验收日期：2026-12-25（v1.0.0 收口） / 2026-12-26（v1.1.0 原创美术重绘与开源复验）　　验收环境：Windows 11 · PowerShell 7.7 · Python 3.12.7 · Node v24.14.0 · Chrome 159.0.8154.113
 
 ## 1. 结论
 
-- 需求（`游戏方案.md`）与规格（`SDD-粉衣少女挑战做题王.md` R01–R18）范围内功能全部实现，自动化测试全绿，关键页面经真实 Chrome 截图逐张目检。
-- **本轮收口（解耦 + 单文件）已完成**：① 移除 `flow_drill`（校园财务演练）与 `unit_classic`（原项目演练卷），只保留 5 包 136 题通用/会计题；`WIKI` 改为 `ROOT / 'wiki'`，不读上级工作区 `wiki/`、`raw/`；原助手个人库默认不读（`legacy_path=None`，UI 默认无同步按钮）。② 确认导入能力与联网边界（见第 8 节）。③ 交付单个 HTML 直开版 `dist/粉衣少女挑战做题王-单文件版.html`（约 9.54 MB），免 Python、免 CMD。
-- **公开上线前必须替换人物与场景立绘**：当前 10 张 WebP 来自参考视频 `BV1rpUVzyENc`（UP 主 `Xin8a`）的纯矩形裁切，未去水印、未修补，仅供内部原型与人类开发评审。
+- 需求（`游戏方案.md`）与规格（`SDD-挑战做题王.md` R01–R18）范围内功能全部实现，自动化测试全绿，关键页面经真实 Chrome 截图逐张目检。
+- **前三项收口（解耦 + 导入边界确认 + 单文件）已完成**：① 移除 `flow_drill`（校园财务演练）与 `unit_classic`（原项目演练卷），只保留 5 包 136 题通用/会计题；`WIKI` 改为 `ROOT / 'wiki'`，不读上级工作区 `wiki/`、`raw/`；原助手个人库默认不读（`legacy_path=None`，UI 默认无同步按钮）。② 确认导入能力与联网边界（见第 8 节）。③ 交付单个 HTML 直开版 `dist/挑战做题王-单文件版.html`（11.35 MB / 11,896,450 字节），免 Python、免 CMD。
+- **v1.1.0 原创美术与女性角色 IP 风险已全部收口**：10 张 WebP（6 立绘 + 4 背景）已全部替换为本地离线 ComfyUI（Krea 2 Turbo，纯本机推理、零付费 API）从零绘制的「黑白水墨粗笔 + 宣纸泼墨 + 蓝白校服局部钴蓝上色」原创漫画插画，**不截取、不使用任何参考视频（含 `BV1rpUVzyENc`）的画面帧**。挑战者由日系少女感的「粉衣少女小桃」改为原创男高中生「小舟」（蓬松黑色短碎发、不戴眼镜、蓝白校服），守擂方「做题王」为寸头方框眼镜男高中生，全部立绘与背景**均无女性角色或剪影**，主动避开早期第三方动漫女性形象风险。游戏显示标题改为《挑战做题王》（默认昵称「小舟」，内部剧情 `side` 枚举保留兼容）。原创插画与 QA 截图统一随 MIT-NC 授权（`LICENSE` 第 3 条、`web/assets/ASSETS.md`），旧 `girl-*.webp` 已删除。
+- **15 张 QA 截图全部用新美术重拍并逐张目检**：含 12 张服务端版（桌面 1440 宽、手机 390×844/题卡自适应）与 3 张单文件 `file://` 实拍；结算页完整显示「本场结算 · 你赢了！」与双方表情差分，中断保护图完整显示暂停横幅与「继续作答」按钮，手机答题图完整显示 A–D 选项与三个技能且不被底部固定栏遮挡。
 - 未覆盖项见第 6 节：真实付费大模型扣费、实体手机真机热测。
 
 ## 2. 实际运行命令与通过数字
@@ -15,17 +16,17 @@
 
 | # | 命令 | 结果 |
 |---|---|---|
-| 1 | `& "$env:LOCALAPPDATA\ExamSprint\venv\Scripts\python.exe" -B -X utf8 -m unittest discover -s tests` | **233 / 233 OK**（20.5s） |
-| 2 | `& "$env:TEMP\exam-duel-clean-venv\Scripts\python.exe" -B -X utf8 -m unittest discover -s tests`（干净 venv，仅装 `pypdfium2==5.13.0`） | **233 / 233 OK**（21.3s） |
-| 3 | `$env:NODE_PATH = Join-Path $env:APPDATA 'npm/node_modules/openclaw/node_modules'; node --test tests\browser_duel.cjs` | **15 / 15 pass**（105.2s） |
-| 4 | 同上 `node --test tests\browser.cjs` | **18 / 18 pass**（27.5s） |
-| 5 | `node --test tests\browser_single_html.cjs`（单文件 HTML `file://` 直开 5 组 E2E，含 AI 两段重放本地 mock 与刷新持久化） | **5 / 5 pass**（8.0–9.3s） |
+| 1 | `& "$env:LOCALAPPDATA\ExamSprint\venv\Scripts\python.exe" -B -X utf8 -m unittest discover -s tests` | **233 / 233 OK**（22.1s） |
+| 2 | `& "$env:TEMP\exam-duel-clean-venv\Scripts\python.exe" -B -X utf8 -m unittest discover -s tests`（干净 venv，仅装 `pypdfium2==5.13.0`） | **233 / 233 OK**（21.7s） |
+| 3 | `$env:NODE_PATH = Join-Path $env:APPDATA 'npm/node_modules/openclaw/node_modules'; node --test tests\browser_duel.cjs` | **15 / 15 pass**（97.6s） |
+| 4 | 同上 `node --test tests\browser.cjs` | **18 / 18 pass**（27.9s） |
+| 5 | `node --test tests\browser_single_html.cjs`（单文件 HTML `file://` 直开 5 组 E2E，含 AI 两段重放本地 mock 与刷新持久化） | **5 / 5 pass**（9.2s） |
 | 6 | `node --check`（`web\duel.js`/`app.js`/`wiki.js`/`explain.js`、`tools\single_html_boot.js`、3 个 `.cjs` 测试） | 全部通过 |
-| 7 | 从 `dist/粉衣少女挑战做题王-v1.0.0.zip`（103 个文件，15.71 MB）解压到全新临时目录后跑真实 Chrome 冒烟（`启动游戏.cmd --no-open --port <随机>` 拉起 → 大厅立绘 → `accounting_finance` 开局 → 答完结算「你赢了！」→ 自习 → 设置分隔线） | **SMOKE_OK**，页面错误为空，结束后 `taskkill` 清理临时服务 |
-| 8 | 在解压副本跑 `unittest discover -s tests`（干净 venv，`cwd=解压目录`，**上一级不放任何 `wiki/`**） | **233 / 233 OK**（20.9s） |
-| 9 | 对**解压副本顶层**的 `粉衣少女挑战做题王-单文件版.html` 以 `file://` 直开跑 `browser_single_html.cjs` | **5 / 5 pass**（9.1s） |
+| 7 | 从 `dist/挑战做题王-v1.1.0.zip`（103 个文件，约 18.56 MB）解压到全新临时目录（上一级无 `wiki/`）后跑真实 Chrome 冒烟（`启动游戏.cmd --no-open --port <随机> --db <临时>` 拉起 → 大厅 3 张男立绘加载成功 → `accounting_finance` 3 题局 → 结算「你赢了！」→ 自习 iframe → 设置分隔线） | **SMOKE_OK**（全程 4.6s），页面错误与 console error 为空，结束后 `taskkill` 清理临时服务 |
+| 8 | 在解压副本跑 `unittest discover -s tests`（干净 venv，`pypdfium2==5.13.0`，`cwd=解压目录`，**上一级不放任何 `wiki/`**） | **233 / 233 OK**（21.6s） |
+| 9 | 对**解压副本顶层**的 `挑战做题王-单文件版.html` 以 `file://` 直开跑解压副本内的 `tests/browser_single_html.cjs`（`SINGLE_HTML_PATH` 指向解压出的 HTML） | **5 / 5 pass**（8.7s） |
 
-第 3 组性能冒烟实测（`PERF_RESULT`）：大厅可交互 `168ms`，提交到反馈渲染中位 `53ms`（4 次采样 51/48/53/55），自习教室加载 `63ms`。
+第 3 组性能冒烟实测（v1.1.0 复跑 `PERF_RESULT`）：大厅可交互 `181ms`，提交到反馈渲染中位 `59ms`（4 次采样 57/59/59/58），自习教室加载 `63ms`。
 
 **外发包解压后的目录布局**：`server.py` 里 `WIKI = ROOT / 'wiki'`，只解析游戏目录内的 `wiki/`，**绝不读取项目上一级目录的 `wiki/` 与 `raw/`**（`test_never_reads_parent_workspace_wiki_or_raw` 专门覆盖）。外发压缩包本身不含 `wiki/`、`raw/`（`tools/build_dist_zip.py` 硬性排除）或任何个人 DB。因此解压到任意位置、上一级没有任何知识库时，第 8 项 233 项测试仍全绿；对战、自习做题与导入试卷、AI、错题等全部功能正常，无库时答后讲解降级提示 `libraryUnavailable`。
 
@@ -60,9 +61,16 @@
 - 迟到 `pagehide` 暂停同样在最后心跳冻结，横幅含「中断」与「请求迟到」；
 - 恢复后本地作答同步为服务端草稿，重新提交才结算。
 
+## 3.4 v1.1.0 原创美术重绘与素材替换核验
+
+- **图像来源与生成方式**：本机离线 ComfyUI（Krea 2 Turbo INT8 + Qwen3-VL 4B 文本编码 + Qwen-Image VAE），全程在本机 GPU 推理，未调用任何付费生图 API 或可灵积分。先用 txt2img 产出基准立绘与 4 张空场景，再以 img2img（denoise 0.60–0.68）派生 `happy`/`hit` 表情差分以锁定五官、发型、眼镜与蓝白校服一致性。
+- **立绘规格**：6 张均为 `640×560` WebP；`boss-*` 从 1024×1024 原图按左边界 `200/200/224`、宽 768 高 672 裁切以保证脸部与持笔手部完整入框。
+- **授权一致性**：`web/duel.js` 中 `ASSETS_NOTICE_TEXT` 与 `web/assets/ASSETS.md` 第 4 节文本逐字一致；`LICENSE` 英文第 3 条 `Original Artwork Coverage` 与中文第 3 条明确美术与截图随 MIT-NC 授权，中文第 4 条「按现状提供」担保免责保留完整；`tests/browser_duel.cjs` 第 1 组对素材说明弹窗关键词断言通过。
+- **仓库与工作树清洁**：`girl-happy.webp`、`girl-hit.webp`、`girl-neutral.webp` 已删除；本地 `dist/` 下旧版 `粉衣少女挑战做题王-单文件版.html` 与 `粉衣少女挑战做题王-v1.0.0.zip` 已删除，防止误传旧截图产物。
+
 ## 4. 截图目检
 
-目录：`QA截图/`（15 张：12 张服务端版当前代码重生成 + 3 张单文件 `file://` 版实拍）。已用 `view_image` 目检关键图（大厅、结算、自习、设置等）：5 包 136 题与 5 章新标题正确、立绘不拉伸、无文字溢出或遮挡、对比清晰；脚本捕获的 `pageerror` 与 console error 为空（`ERRORS []`）。
+目录：`QA截图/`（15 张：12 张服务端版最终代码 + 新水墨立绘重拍 + 3 张单文件 `file://` 版实拍）。已用 `view_image` 逐张目检：标题《挑战做题王》、昵称「小舟」、两张男性原创水墨立绘（小舟与做题王）比例一致（8:7 双卡等高）、表情差分清晰、背景无女性人物、5 包 136 题正确、无文字溢出或按钮遮挡；脚本捕获的 `pageerror` 与 console error 为空（`ERRORS []`）。
 
 | 文件 | 内容 | 目检结论 |
 |---|---|---|
@@ -70,7 +78,7 @@
 | `02-free-config.png` | 自由挑战配置区与战书预览 | 正常 |
 | `03-battle-question.png` | 答题页（立绘、倒计时、落笔条、题干） | 正常 |
 | `04-battle-feedback.png` | 交锋反馈页（三方答案、伤害、解析） | 正常 |
-| `05-battle-result.png` | 结算页、分享文案、逐题复盘 | 正常 |
+| `05-battle-result.png` | 结算页（「你赢了！」、双方水墨立绘差分、指标、分享文案、按钮）、逐题复盘 | 正常（标题完整在视口内） |
 | `06-records.png` | 战绩图鉴、Elo 曲线、徽章墙、错题本 | 正常 |
 | `07-study.png` | 自习教室 iframe | 正常 |
 | `08-settings-ai.png` | AI 设置与偏好、未启用同步时的「试卷与知识导入」面板、导入导出 | 正常（无误导性可点同步按钮，分隔线已修） |
@@ -78,9 +86,9 @@
 | `single-02-result.png` | 单文件版满分对战获胜结算页与徽章解锁 | 正常 |
 | `single-03-study.png` | 单文件版自习教室自建试卷（`单文件自建试卷`）看板 | 正常 |
 | `09-mobile-home.png` | 手机竖屏大厅 | 正常 |
-| `10-mobile-question.png` | 手机竖屏答题页 + 固定底栏 | 正常 |
-| `11-mobile-answered.png` | 手机竖屏已选状态 | 正常 |
-| `12-interruption-paused.png` | 中断保护暂停横幅 | 正常（横幅已滚入视野） |
+| `10-mobile-question.png` | 手机竖屏单选答题页（题干 + A–D 选项 + 三技能）+ 固定底栏 | 正常（选项与技能均在固定底栏上方） |
+| `11-mobile-answered.png` | 手机竖屏单选「已选」状态 | 正常（已选高亮清晰、无遮挡） |
+| `12-interruption-paused.png` | 中断保护暂停横幅 + 「继续作答」按钮 + 双方立绘 + 冻结倒计时 | 正常（横幅与按钮完整可见） |
 
 ## 5. 平衡模拟（固定种子，每组 300 局）
 
@@ -120,4 +128,4 @@
    - 导入新试卷/新知识：**支持（两版均支持）**，自习「导入资料」支持文本、JSON、CSV、TSV、MD、DOCX，导入后可进自由挑战范围（单文件 E2E 已验证导入后出现在 `#free-project`）。
    - 导入/接入新 Wiki（本机文件夹建库）：**服务端版支持**（`wiki_create` 在本机文件夹生成 wiki 并接入 `libraries`）；**单文件版不支持文件夹建库**（浏览器读不到本机文件夹，按钮已隐藏并附说明）。
    - 联网自动获取新知识库：**不支持（两版均无）**。唯一的联网能力是用户自填 OpenAI 兼容接口的 AI 对手、AI 讲这题与连接测试（走同一套 SSRF 校验）。
-3. **一个 HTML 直接启动**：已完成。`dist/粉衣少女挑战做题王-单文件版.html`（约 9.54 MB）双击即可在 Chrome/Edge 打开游玩，不依赖 CMD、本机 Python 或 `18768` 端口；内嵌 Pyodide 0.26.4（Python 3.12 + SQLite）运行与 `server.py` 完全相同的 `Store` / `api_result` 逻辑，存档经 IDBFS 持久化到浏览器 IndexedDB，刷新后保留。
+3. **一个 HTML 直接启动**：已完成。`dist/挑战做题王-单文件版.html`（约 11.35 MB）双击即可在 Chrome/Edge 打开游玩，不依赖 CMD、本机 Python 或 `18768` 端口；内嵌 Pyodide 0.26.4（Python 3.12 + SQLite）运行与 `server.py` 完全相同的 `Store` / `api_result` 逻辑，存档经 IDBFS 持久化到浏览器 IndexedDB，刷新后保留。

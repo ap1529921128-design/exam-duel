@@ -279,7 +279,7 @@ class DuelEdgeCaseTests(unittest.TestCase):
         p2 = self.call('duel_bootstrap')['profile']
         self.assertTrue(p1['recovered'])
         self.assertFalse(p2['recovered'])
-        self.assertEqual(p2['nickname'], '小桃')
+        self.assertEqual(p2['nickname'], '小舟')
         backups = list(self.work.glob('game.profile-corrupt-*.bak'))
         self.assertEqual(len(backups), 1)
         self.assertEqual(backups[0].read_text(encoding='utf-8'), '[1, 2, 3]')

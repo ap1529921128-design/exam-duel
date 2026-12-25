@@ -786,7 +786,7 @@ def launch(port, path, open_browser, on_ready=None):
     if on_ready is not None:
         on_ready(url)
     if sys.stdout is not None:
-        print(f'粉衣少女挑战做题王  {url}     ', flush=True)
+        print(f'挑战做题王  {url}     ', flush=True)
     if open_browser:
         webbrowser.open(url + '#home')
     if httpd is None:
@@ -895,7 +895,7 @@ def spawn_detached(port, path, open_browser):
 
 def message_box(text):
     from ctypes import windll
-    windll.user32.MessageBoxW(0, text, '粉衣少女挑战做题王', 16)
+    windll.user32.MessageBoxW(0, text, '挑战做题王', 16)
 
 
 def main(argv=None):
@@ -914,7 +914,7 @@ def main(argv=None):
                 message_box(f'本机服务启动失败。\n{error}')
             return 1
         if sys.stdout is not None:
-            print(f'粉衣少女挑战做题王  {url}', flush=True)
+            print(f'挑战做题王  {url}', flush=True)
         return 0
     signal = os.environ.get(DETACH_SIGNAL)
     try:

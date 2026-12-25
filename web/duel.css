@@ -705,28 +705,28 @@ input[type="range"] {
   object-fit: cover;
 }
 
-.portrait-girl-wrap {
+.portrait-hero-wrap {
   aspect-ratio: 8 / 7;
 }
 
 .portrait-boss-wrap {
-  aspect-ratio: 705 / 385;
+  aspect-ratio: 8 / 7;
 }
 
-.portrait-girl {
-  object-position: 50% 42%;
+.portrait-hero {
+  object-position: 50% 38%;
 }
 
 .portrait-boss-neutral {
-  object-position: 75% center;
+  object-position: 50% 38%;
 }
 
 .portrait-boss-hit {
-  object-position: 50% 45%;
+  object-position: 50% 38%;
 }
 
 .portrait-boss-happy {
-  object-position: 50% 35%;
+  object-position: 50% 38%;
 }
 
 .portrait-boss {

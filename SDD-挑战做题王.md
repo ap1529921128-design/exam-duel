@@ -1,4 +1,4 @@
-# SDD ·《粉衣少女挑战做题王》规格驱动开发与软件设计说明
+# SDD ·《挑战做题王》规格驱动开发与软件设计说明
 
 版本 1.0 · 2026-12-25
 
@@ -45,7 +45,7 @@ server.py (SQLite 事务/版本/幂等、静态与 CSP、AI 非事务调用、�
 |---|---|---|
 | R01 | 独立副本、一键启动网页游戏，不与原助手互抢端口/DB/启动项 | 原 `18766` 服务运行时本游戏仍可启动；`--open` 打开 `/#home`；重复启动复用同库实例；`service == 'ExamDuel'` |
 | R02 | 顶部一级切换「对战大厅 / 自习教室 / 战绩图鉴 / 设置」，自习完整保留原功能 | 游戏大厅点自习后 iframe 加载 `/study.html`；原 18 条浏览器测试改从 `/study.html` 跑全部通过；切回游戏草稿仍在 |
-| R03 | 默认大厅 30 秒可懂：粉衣少女、做题王、三种对手、5 题规则、开始挑战、去自习 | 首屏主 CTA 可见且 ≥44px；首次进入不强制看不可跳过动画；规则弹窗可开关且焦点归还 |
+| R03 | 默认大厅 30 秒可懂：蓝白少年、做题王、三种对手、5 题规则、开始挑战、去自习 | 首屏主 CTA 可见且 ≥44px；首次进入不强制看不可跳过动画；规则弹窗可开关且焦点归还 |
 | R04 | 五章剧情、战前/胜/败对话、逐章解锁、一键评审解锁全部、真结局 | 通关 ch1 解锁 ch2；败北不解锁但给弱项建议；开启评审解锁后五章均可直接进入；全通关标记结局可看烟花舞台 |
 | R05 | 标准答案对手严格全对、公开基准落笔时间 | 预生成 boss 答案经 `grade` 必满分；答对且用时 ≤ bossSeconds 先手破防；超时但答对仍后手破防且吃少量压迫 |
 | R06 | 过去的我：同题复现过去答案与用时，其余按历史中位速度与正确率；无足够历史明示 | 同题上次错选 B，本次 boss 写 B 且本地判分相同；样本 <3 时显示积累中且本局 `rated=False` |
@@ -60,7 +60,7 @@ server.py (SQLite 事务/版本/幂等、静态与 CSP、AI 非事务调用、�
 | R15 | 本机原助手试卷与资料库**只读**同步到独立 DB，隐私内容不打包 | 源 DB 与 WAL/SHM 复制到临时目录读取；源文件 hash/mtime 不变；同名不同指纹改名、同指纹复用；不复制 requests；附带的讲解卡只合并属于已导入题的卡 |
 | R16 | 对战/自习分类与题源：5 个内置包共 136 题、24 面本地 SVG 旗、我的自习试卷、错题池（无 `flow_drill`/`unit_classic`） | 内置题全量经 `clean_question` 与 `grade` 满分验证；导入自习试卷的长 topic 按关键词归并到通用考点类别；图片 URL 不含国家拼音/代码 |
 | R17 | 静态资源白名单、安全响应头、CSP 与同源自习 iframe 共存 | 未认证跨源 404；`..`、`%2e%2e`、反斜杠、盘符、NUL、越界符号链接均拒绝；CSP `frame-ancestors 'self'`、`X-Frame-Options: SAMEORIGIN`；无内联脚本/样式需求 |
-| R18 | 战绩、段位、徽章、今日 3 任务、存档导入导出、题目报错导出、素材说明 | 导出 JSON 不含 Key；导入先预览确认、白名单清洗，坏档原子拒绝；报错可导出给开发团队；素材页显示 BV 号与限制 |
+| R18 | 战绩、段位、徽章、今日 3 任务、存档导入导出、题目报错导出、素材说明 | 导出 JSON 不含 Key；导入先预览确认、白名单清洗，坏档原子拒绝；报错可导出给开发团队；素材页说明原创 AI 水墨插画与 MIT-NC 授权边界 |
 
 ## 3. 唯一规则定义（禁止 UI/分享另写一套）
 
@@ -349,7 +349,7 @@ def explain_answer(cfg: dict, q: dict, player_answer: str, transport=None, resol
 
 字段（`version=1`）：
 ```
-nickname='小桃', rating=1200, ratedGames=0,
+nickname='小舟', rating=1200, ratedGames=0,
 ratingHistory=[{'at': ms, 'rating': 1200}],
 stats={'played':0,'won':0,'lost':0,'drawn':0,'correctFull':0,'totalScored':0,'maxCombo':0,'perfectWins':0},
 story={'seen':{}, 'unlockedChapter':1, 'cleared':{}, 'endingSeen':False, 'unlockAll':False, 'skipDialogue':False},
@@ -445,11 +445,11 @@ recovered=False
   `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'`
   另加 `X-Frame-Options: SAMEORIGIN`。前端不使用任何内联 `<script>`、内联 `on*` 事件属性或 `style="..."` 属性（进度条用 `<progress>` 的 `.value` 属性，图标用 class/静态 SVG `<img>` 或不含脚本的外置 SVG）。
 - `/health`：`service='ExamDuel'`，header `X-ExamDuel-Instance`；`Origin: null` 保留 CORS 检查测试行为。
-- `launch`：`--open` 打开 `url + '#home'`（默认端口 18768）；stdout 打印 `粉衣少女挑战做题王  <url>`。`tests/test_http.py` 相应断言更新为 `ExamDuel` 与 `/#home`。
+- `launch`：`--open` 打开 `url + '#home'`（默认端口 18768）；stdout 打印 `挑战做题王  <url>`。`tests/test_http.py` 相应断言更新为 `ExamDuel` 与 `/#home`。
 - 启动器：
   - 新 `启动游戏.cmd`：优先使用 Python 3.12（`py -3.12`）直接运行 `pythonw -B -X utf8 server.py --open`（核心零第三方依赖），失败回退 `python`；不修改注册表登录启动项，不创建桌面快捷方式，不触碰原助手 venv。
   - 复制来的 `启动助手.cmd` 改为 `call "%~dp0启动游戏.cmd"` 转发，绝不启动 ExamSprint 环境。
-  - `web/study.html` 的 `<title>` 改为 `自习教室 · 粉衣少女挑战做题王`，masthead 增加 `<a class="study-back" href="./index.html">← 返回对战大厅</a>`，品牌文字 `自习教室`。
+  - `web/study.html` 的 `<title>` 改为 `自习教室 · 挑战做题王`，masthead 增加 `<a class="study-back" href="./index.html">← 返回对战大厅</a>`，品牌文字 `自习教室`。
   - `web/app.js`：仅将磁盘 `file:` 重连地址改为 `http://127.0.0.1:18768/`、`service === 'ExamDuel'`、跳转 `base + 'study.html' + (location.hash || '#practice')`、提示语改「启动游戏.cmd」，`.brand.href` 在 file 模式设为 `./study.html`。其余原逻辑不动。`localStorage` 原有 `currentExam` 键保留供同域父子页共享当前试卷定位。
 
 ## 9. 前端页面与交互验收细则（`web/index.html`, `duel.js`, `duel.css`）
@@ -465,7 +465,7 @@ recovered=False
 ### 9.2 弹窗无障碍与素材呈现
 
 - 所有弹窗 `<div class="modal-backdrop" ...><section role="dialog" aria-modal="true" aria-labelledby="...">`：打开时保存 `document.activeElement`，聚焦标题或首个按钮；Tab/Shift+Tab 焦点循环；Esc 关闭非强制弹窗（对局中 Esc 打开暂停框）；关闭后焦点还给打开按钮。
-- 立绘展示使用 `.portrait-card` 容器（圆角 18px、2px 描边、`overflow:hidden`、图片 `width:100%; height:100%; object-fit:cover` 配 `.portrait-boss-neutral { object-position: 75% center; }` 等类或数据类设定位置，**不用内联 style**），参考 `web/assets/ASSETS.md` 的建议：`girl-*` 用 `50% center`，`boss-neutral` 用 `75% center`，`boss-hit` 用 `50% center`，`boss-happy` 用 `50% center`。做胜利/受击时切换对应图片文件并加状态角标与文字气泡，不单靠表情图差异。
+- 立绘展示使用 `.portrait-card` 容器（圆角、`overflow:hidden`、图片 `width:100%; height:100%; object-fit:cover` 配 CSS 类设定位置，**不用内联 style**）。v1.1.0 起 6 张原创水墨立绘统一为 `640×560`（8:7），`.portrait-hero-wrap` 与 `.portrait-boss-wrap` 均为 `aspect-ratio: 8 / 7`，`.portrait-hero` 与各 `.portrait-boss-*` 统一 `object-position: 50% 38%`，确保左右卡片等高对齐。文件名为 `hero-{neutral,happy,hit}.webp` 与 `boss-{neutral,happy,hit}.webp`，做胜利/受击时切换对应图片文件并加状态角标与文字气泡，不单靠表情图差异。
 - 旗帜图片：当且仅当 `question.flag` 匹配 `/^[0-9a-f]{12}$/` 时渲染 `<img class="flag-img" src="/assets/flags/<flag>.svg" alt="一面旗帜图案">`（alt 不写国家名，避免读屏泄题！）。
 - 题干与选项长度：题干 CSS 类 `.stem-short/.stem-mid/.stem-long` 分档字号；移动端选项单列、最小高度 52px；底部固定提交栏在移动端必须给页面 `padding-bottom: calc(88px + env(safe-area-inset-bottom))`，测试 320×568 与 360×640 不遮挡选项与主按钮。
 - 音效：`duel.js` 内建 `SoundFX` 类用 Web Audio，首次 `pointerdown`/`keydown` 创建并 `resume()` AudioContext；切后台或暂停时停止 tick；音量为 0 或 `sound=false` 直接 return，所有 AudioContext 调用 try/catch，浏览器禁用音频不报错。
@@ -497,7 +497,7 @@ recovered=False
 
 - 原有 `tests/browser.cjs` 保留全部 18 个场景：启动检查改为 `study.html`、service `ExamDuel`、端口 `18768`、遍历 `web` 时跳过子目录与二进制文件；测试独立 DB/临时目录，绝不连真实 18768 或原 18766。
 - 新增 `tests/browser_duel.cjs`（独立临时 DB，捕获 `pageerror`、console error、非本机外部请求、CSP violation）覆盖：
-  1. 大厅首屏角色/标题/三种模式卡加载、资产全部 200 且自然宽高 >0、素材说明弹窗含 BV 号与版权限制、无横向滚动；
+  1. 大厅首屏角色/标题/三种模式卡加载、资产全部 200 且自然宽高 >0、素材说明弹窗含原创 AI 插画说明与 MIT-NC 授权边界、无横向滚动；
   2. 剧情 ch1 战前对话逐句推进与跳过 → 标准答案对战 5 题（用 `sqlite3` 命令行或测试辅助脚本直接读**测试临时 DB**的 payload 拿当前题标准答案来模拟玩家水平，绝不读页面未公开答案；另测盲答错路径）→ 结算页 HP/对题数/积分/分享文案一致 → 解锁 ch2 与首胜徽章；
   3. 双击选项、连按 Enter、双击下一题、快速刷新恢复（题号/HP/草稿一致，已暂停）、中断/暂停恢复时间不丢；
   4. 三种技能真实点击：排除原位禁用不移位、回溯秒数变化、心流激活标识与专注值扣减；
@@ -518,7 +518,7 @@ recovered=False
 - 上述所有测试在独立临时数据与干净 venv 全绿；`node --check` 通过。
 - 用 Playwright 截取大厅、三种模式配置、对战作答、破防反馈、烟花结算、自习教室、错题本、AI 设置、手机竖屏等关键截图并用 `view_image` 逐张目检（无文字溢出、无立绘拉伸变形、无遮挡、对比清晰）。
 - 固定种子策略模拟各水平玩家胜率落在合理设计区间（不是必输或无脑必胜）。
-- `dist/` 生成干净外发包 `粉衣少女挑战做题王-v1.0.0.zip`（不含 `*.db*`、`.port`、`__pycache__`、`.bak`、原视频/音频、个人解释缓存或任何 Key），并从**解压后的 zip** 再跑一次启动与浏览器冒烟测试。
+- `dist/` 生成干净外发包 `挑战做题王-v1.0.0.zip`（不含 `*.db*`、`.port`、`__pycache__`、`.bak`、原视频/音频、个人解释缓存或任何 Key），并从**解压后的 zip** 再跑一次启动与浏览器冒烟测试。
 - `README.md` 与 `QA验收报告.md` 写明实际运行命令、通过数字、证据截图路径、已修复缺陷回归清单、未覆盖环境与公开上线前必须替换截图立绘的提示。
 
 ## 11. 变更日志（SDD 冻结记录）
@@ -557,3 +557,4 @@ recovered=False
    - 自习 iframe 通过 `document.open/write/close` 内联挂载（子脚本带同一 CSP nonce），重挂载时替换新 `<iframe>` 节点以获得全新 Window Realm，避免 `document.open` 复用 Window 导致顶层 `const` 重复声明。
    - AI 两段式重放：冻结 `now_ms`、`secrets.randbits`、`uuid.uuid4`；`_Pending(BaseException)` 不被 `ai_bridge` 的 `except Exception` 吞掉；`resolve` 走浏览器 DoH（`https://dns.google/resolve`），`chat` 走浏览器 `fetch`（`redirect:'manual'`、`credentials:'omit'`、超时 AbortController），结果回传 Python 后由 `_check_ip` 做与原有一致的 SSRF 校验。注意：受 `file://` 跨域限制，真实 AI 服务商需允许 CORS（未做付费实测）。
    - CSP：`<meta>` 配置 `script-src 'nonce-…' blob: 'wasm-unsafe-eval'`、无 `unsafe-inline`/`unsafe-eval`，内嵌图片为 `data:` URI。
+- v1.1.0（2026-12-25）：全部 10 张立绘/背景替换为本地离线 AI 原创水墨插画（随 MIT-NC 授权），挑战者由粉衣少女改为原创男生「小舟」（默认昵称「小舟」，避开第三方动漫女性角色 IP 风险），游戏显示标题改为《挑战做题王》，人物立绘文件更名 `hero-*.webp`（内部剧情 `side` 枚举值保持兼容），LICENSE 移除旧截图第三方排除条款。

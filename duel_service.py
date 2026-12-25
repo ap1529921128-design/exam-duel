@@ -261,7 +261,7 @@ def default_profile(now_ms):
     now_ms = int(now_ms)
     return {
         'version': 1,
-        'nickname': '小桃',
+        'nickname': '小舟',
         'rating': 1200,
         'ratedGames': 0,
         'ratingHistory': [{'at': now_ms, 'rating': 1200}],

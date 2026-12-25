@@ -742,7 +742,7 @@ def _build_world_trivia():
 
 
 def _story_line(side, text):
-    speaker = {'girl': '小桃', 'boss': '做题王', 'narrator': '旁白'}[side]
+    speaker = {'girl': '小舟', 'boss': '做题王', 'narrator': '旁白'}[side]
     return {'speaker': speaker, 'side': side, 'text': text}
 
 
@@ -754,9 +754,9 @@ def _build_chapters():
             'boss': {'name': '做题王', 'hp': 85, 'power': 11, 'speedRatio': 0.88, 'rating': 1100},
             'unlockRequires': None,
             'intro': [
-                _story_line('narrator', '晚自习的灯刚刚亮起，窗外忽然升起一束烟花。小桃拉开半扇遮光帘，看见对面楼顶有人举着发光的字牌。'),
+                _story_line('narrator', '晚自习的灯刚刚亮起，窗外忽然升起一束烟花。小舟拉开半扇遮光帘，看见对面楼顶有人举着发光的字牌。'),
                 _story_line('boss', '我是做题王，题库里每一道标准答案都刻在我脑子里。听说有人想在考试周赢过我，不会是你吧？'),
-                _story_line('girl', '就是我，粉衣少女小桃！先比速算和审题，答得快不如看得准，这五题我接下了。'),
+                _story_line('girl', '就是我，小舟！刷题不比谁熬得晚，答得快不如看得准，这五题我接下了。'),
                 _story_line('narrator', '做题王把台灯调亮了一档，桌面上的计时器开始跳动，第一场自习室对决正式开场。'),
             ],
             'winLines': [
@@ -775,7 +775,7 @@ def _build_chapters():
             'boss': {'name': '做题王', 'hp': 95, 'power': 12, 'speedRatio': 0.96, 'rating': 1210},
             'unlockRequires': 'ch1',
             'intro': [
-                _story_line('narrator', '楼道玻璃映出远处绽放的烟花，也映出桌上摊开的错题本。小桃用一块小镜片把光斑投到墙面上。'),
+                _story_line('narrator', '楼道玻璃映出远处绽放的烟花，也映出桌上摊开的错题本。小舟借着玻璃上的光斑，把一道错题投到墙面细读。'),
                 _story_line('boss', '拿镜面反光当信号灯？有意思。不过这次全是会计与财管的硬骨头，审题稍慢就会挨打。'),
                 _story_line('girl', '上次错的不是不会，是没看清“单位”这两个字。我把条件拆成清单，这次不会再漏。'),
                 _story_line('narrator', '墙上的光斑轻轻晃动，像一枚倒计时的小太阳，提醒两个人把注意力放回题干。'),
@@ -817,7 +817,7 @@ def _build_chapters():
             'boss': {'name': '做题王', 'hp': 110, 'power': 14, 'speedRatio': 1.08, 'rating': 1430},
             'unlockRequires': 'ch3',
             'intro': [
-                _story_line('narrator', '难得提前写完一套卷子，小桃把遮光帘拉到只剩一条缝，远处的烟花正好在缝隙中央炸开。'),
+                _story_line('narrator', '难得提前写完一套卷子，小舟把遮光帘拉到只剩一条缝，远处的烟花正好在缝隙中央炸开。'),
                 _story_line('boss', '换换脑子吧。首都、国旗、科学历史与体育，知识面够不够宽，这一轮一测便知。'),
                 _story_line('girl', '最容易错的不是偏题，是那些自以为记得的首都。渥太华、堪培拉，我可都分开记好了。'),
                 _story_line('narrator', '每答完一题，窗缝外的烟花就换一种颜色，像给答对的题盖上亮晶晶的印章。'),

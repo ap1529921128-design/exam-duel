@@ -1046,7 +1046,7 @@ def _share_text(s, outcome, before, after):
     else:
         rating_part = f"练习局不计积分（{s['unratedReason']}）"
     return (
-        f"《粉衣少女挑战做题王》「{s['sourceLabel']}」{outcome_label}："
+        f"《挑战做题王》「{s['sourceLabel']}」{outcome_label}："
         f'答对 {correct}/{total} 题，剩余心态 我 {p_pct}% vs 做题王 {b_pct}%，{rating_part}。'
     )
 

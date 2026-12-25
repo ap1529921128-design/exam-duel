@@ -1,5 +1,5 @@
 'use strict';
-// 《粉衣少女挑战做题王》真实 Chrome 端到端测试（SDD §10.2 共 15 组）。
+// 《挑战做题王》真实 Chrome 端到端测试（SDD §10.2 共 15 组）。
 // 每组使用独立临时 DB 与独立服务进程，绝不触碰原助手 18766 或默认 18768 数据库。
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -570,7 +570,7 @@ checkGroup('01', '大厅三对手/五章/资产尺寸/素材说明/安全头与�
     await page.goto(base + '#home');
     await page.locator('#home-hero-title').waitFor({ state: 'visible' });
     await page.locator('.pack-checkbox').first().waitFor({ state: 'attached' });
-    assert.ok((await page.title()).includes('粉衣少女挑战做题王'));
+    assert.ok((await page.title()).includes('挑战做题王'));
     const navTexts = await page.locator('#main-nav a[data-nav]').allTextContents();
     assert.deepEqual(navTexts.map((t) => t.trim()), ['对战大厅', '自习教室', '战绩图鉴', '设置']);
     assert.equal(await page.locator('[data-action="select-opponent"]').count(), 3);
@@ -618,7 +618,7 @@ checkGroup('01', '大厅三对手/五章/资产尺寸/素材说明/安全头与�
     await assetsBtn.click();
     await page.locator('#assets-dialog').waitFor({ state: 'visible' });
     const notice = await page.locator('#assets-modal-text').textContent();
-    for (const needle of ['BV1rpUVzyENc', 'Xin8a', '纯矩形裁切', '未抹除', '授权', 'Smartest Country']) {
+    for (const needle of ['AI 图像生成', '原创', '不截取', 'MIT-NC', 'Smartest Country']) {
       assert.ok(notice.includes(needle), '素材说明包含 ' + needle);
     }
     await page.keyboard.press('Escape');
@@ -656,7 +656,7 @@ checkGroup('01', '大厅三对手/五章/资产尺寸/素材说明/安全头与�
     const studyRes = await rawHttp(server.port, 'GET', '/study.html');
     assert.equal(studyRes.status, 200);
     assert.equal(studyRes.headers['content-security-policy'], EXPECTED_CSP);
-    assert.ok(studyRes.text.includes('自习教室 · 粉衣少女挑战做题王'));
+    assert.ok(studyRes.text.includes('自习教室 · 挑战做题王'));
     assert.ok(studyRes.text.includes('← 返回对战大厅'));
 
     const health = await rawHttp(server.port, 'GET', '/health');

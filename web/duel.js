@@ -2,11 +2,9 @@
 
 const LOCAL_SERVER_ORIGIN = 'http://127.0.0.1:18768';
 const ASSETS_NOTICE_TEXT = `【素材来源与使用说明】
-本原型中的人物肖像卡与教室/烟花场景图，取自哔哩哔哩视频：
-BV1rpUVzyENc《做题王 你这招我真得请教了》，UP主：Xin8a。
-原视频画面为 AI 生成；画面及其底层角色形象、视频作品的相关权利归原权利人与平台相关方所有。
-本作仅对原视频帧进行纯矩形裁切（裁切框本身避开平台水印、竖排歌词和底部字幕）、缩放及全局色调调整，未抹除或遮盖任何水印/字幕。
-所有截图素材仅限本次内部原型与人类开发者测试评审使用；如需公开传播、上线或商业发布，请先取得完整授权，或替换为已获授权的原创美术素材。
+本作当前版本的 6 张人物肖像卡（挑战者小舟与做题王各 3 种状态）和 4 张教室/烟花场景背景图，全部为围绕本作原创角色设定、由 AI 图像生成模型全新绘制的水墨漫画风插画，不截取、不使用任何参考视频的画面或帧。
+角色均采用通用的中国男高中生原创形象（蓝白运动校服、短发或方框眼镜），不沿用任何特定动漫角色 IP。为避开第三方动漫女性角色形象风险，本作挑战者设定为原创男生小舟，全部人物与背景画面中均不含女性角色。
+本项目代码与上述原创美术素材统一按仓库 LICENSE 的 MIT-NC（仅限非商业用途）协议开放使用，允许个人学习与非营利教学，商用需另行取得著作权人书面许可。
 
 【玩法参考说明】
 对战节奏与题库领域参考公开网页游戏 Smartest Country（https://smartestcountry.com/）的限时短局问答、Elo 积分与多学科范围思路；本作题库均为自编/公开常识整理，未抓取或复制其私有题库、代码、商标或排行数据，亦不存在真实联网陌生人匹配。`;
@@ -622,7 +620,7 @@ function updateHeaderStatus() {
     const rating = Number.isFinite(Number(state.profile.rating)) ? Math.round(Number(state.profile.rating)) : 1200;
     const title = state.profile.rankTitle || '自习起步';
     pill.textContent = `${rating} · ${title}`;
-    pill.setAttribute('aria-label', `当前玩家 ${state.profile.nickname || '小桃'}，积分 ${rating}，段位 ${title}，查看战绩`);
+    pill.setAttribute('aria-label', `当前玩家 ${state.profile.nickname || '小舟'}，积分 ${rating}，段位 ${title}，查看战绩`);
   }
   const battlePill = $('#active-battle-pill');
   if (battlePill) {
@@ -1908,7 +1906,7 @@ function dateStamp() {
 async function exportSave() {
   try {
     const data = await api('duel_export');
-    downloadJson(`粉衣少女挑战做题王-存档-${dateStamp()}.json`, data);
+    downloadJson(`挑战做题王-存档-${dateStamp()}.json`, data);
     showToast('存档 JSON 已导出（不含 API Key）', 'ok');
   } catch (error) {
     showToast(error.message, 'error');
@@ -1920,7 +1918,7 @@ async function exportReports() {
     const data = await api('duel_export');
     const reports = Array.isArray(data.questionReports) ? data.questionReports : [];
     downloadJson(
-      `粉衣少女挑战做题王-题目报错-${dateStamp()}.json`,
+      `挑战做题王-题目报错-${dateStamp()}.json`,
       { app: 'exam-duel-reports', version: 1, exportedAtMs: Date.now(), count: reports.length, questionReports: reports },
     );
     showToast(`已导出 ${reports.length} 条题目报错记录`, 'ok');
@@ -2169,13 +2167,13 @@ function renderHome() {
         h(
           'h1',
           { id: 'home-hero-title' },
-          h('span', { text: '粉衣少女' }),
+          h('span', { text: '蓝白少年' }),
           h('br'),
           h('span', { class: 'hero-title-pink', text: '挑战做题王' }),
         ),
         h('p', {
           class: 'hero-lead',
-          text: '深夜自习室，窗外烟花正亮。粉衣少女小桃把试卷拍在做题王面前：不比谁刷得更狠，要用真正学会的规则赢一次。',
+          text: '深夜自习室，窗外烟花正亮。蓝白校服少年小舟把试卷拍在做题王面前：不比谁刷得更狠，要用真正学会的规则赢一次。',
         }),
         h(
           'div',
@@ -2206,8 +2204,8 @@ function renderHome() {
         h(
           'div',
           { class: 'hero-fighter' },
-          portraitCard('assets/characters/girl-neutral.webp', '粉色衣服的少女小桃', 'portrait-girl', 'portrait-girl-wrap', '挑战者 · 小桃'),
-          h('strong', { text: '小桃（粉衣少女）' }),
+          portraitCard('assets/characters/hero-neutral.webp', '举着试卷的蓝白校服少年小舟', 'portrait-hero', 'portrait-hero-wrap', '挑战者 · 小舟'),
+          h('strong', { text: '小舟（挑战者）' }),
           h('small', { text: `积分 ${profile.rating || 1200} · ${profile.rankTitle || '自习起步'}` }),
         ),
         h('div', { class: 'vs-badge', 'aria-hidden': 'true', text: 'VS' }),
@@ -2664,10 +2662,10 @@ function renderHome() {
 }
 
 function fighterSpeech(b, who) {
-  const isGirl = who === 'girl';
+  const isHero = who === 'girl';
   if (b.phase === 'finished') {
     const outcome = b.result?.outcome;
-    if (isGirl) {
+    if (isHero) {
       return outcome === 'win'
         ? '烟花看见了！这局是我凭实力赢的！'
         : outcome === 'lose'
@@ -2679,13 +2677,13 @@ function fighterSpeech(b, who) {
   if (b.phase === 'feedback' && b.feedback) {
     const fb = b.feedback;
     if (fb.outcomeKind === 'fast_win' || fb.outcomeKind === 'slow_win' || fb.outcomeKind === 'assisted_win') {
-      return isGirl ? (fb.fastWin ? '看见没？我先落笔啦！' : '答对了！稳稳破防！') : '答得不错，下一题我不会让你。';
+      return isHero ? (fb.fastWin ? '看见没？我先落笔啦！' : '答对了！稳稳破防！') : '答得不错，下一题我不会让你。';
     }
-    if (fb.outcomeKind === 'partial') return isGirl ? '差一点全对，漏的那项我记住了。' : '漏选也是线索，回去补那一项。';
+    if (fb.outcomeKind === 'partial') return isHero ? '差一点全对，漏的那项我记住了。' : '漏选也是线索，回去补那一项。';
     if (fb.outcomeKind === 'ungraded') return '这题需要人工核对原文，本回合平局。';
-    return isGirl ? (fb.timedOut ? '时间到了……下次先写最有把握的答案！' : '这个坑我记下了，错题本见！') : '看清限定词，比盲目手速更重要。';
+    return isHero ? (fb.timedOut ? '时间到了……下次先写最有把握的答案！' : '这个坑我记下了，错题本见！') : '看清限定词，比盲目手速更重要。';
   }
-  if (isGirl) return b.roundState?.flowActive ? '心流来了！我感觉题目变慢了！' : '圈出限定词，想清楚再落笔！';
+  if (isHero) return b.roundState?.flowActive ? '心流来了！我感觉题目变慢了！' : '圈出限定词，想清楚再落笔！';
   return b.roundState?.bossSourceLabel || '请亮出你的答案。';
 }
 
@@ -2730,17 +2728,17 @@ function renderBattle(options = {}) {
   const shouldAnimate = b.phase === 'feedback' && state.lastFeedbackAnimKey !== animKey;
   if (shouldAnimate) state.lastFeedbackAnimKey = animKey;
 
-  let girlImg = 'girl-neutral';
+  let heroImg = 'hero-neutral';
   let bossImg = 'boss-neutral';
   if (b.phase === 'finished') {
     const outcome = b.result?.outcome;
-    girlImg = outcome === 'win' ? 'girl-happy' : 'girl-neutral';
+    heroImg = outcome === 'win' ? 'hero-happy' : 'hero-neutral';
     bossImg = outcome === 'lose' ? 'boss-happy' : outcome === 'win' ? 'boss-hit' : 'boss-neutral';
   } else if (b.phase === 'feedback' && b.feedback) {
     const fb = b.feedback;
-    if (fb.playerScore !== null && fb.playerScore === fb.points && !fb.timedOut) girlImg = 'girl-happy';
-    else if (fb.outcomeKind === 'partial' || fb.outcomeKind === 'ungraded') girlImg = 'girl-neutral';
-    else girlImg = 'girl-hit';
+    if (fb.playerScore !== null && fb.playerScore === fb.points && !fb.timedOut) heroImg = 'hero-happy';
+    else if (fb.outcomeKind === 'partial' || fb.outcomeKind === 'ungraded') heroImg = 'hero-neutral';
+    else heroImg = 'hero-hit';
     if ((fb.damageToBoss || 0) > 0 || b.bossHp <= 0) bossImg = 'boss-hit';
     else if ((fb.damageToPlayer || 0) > 0) bossImg = 'boss-happy';
   }
@@ -2748,12 +2746,12 @@ function renderBattle(options = {}) {
   const playerFighter = h(
     'article',
     { class: `fighter-card fighter-player ${shouldAnimate ? (b.feedback?.damageToPlayer > 0 ? 'anim-shake' : 'anim-pop') : ''}` },
-    portraitCard(`assets/characters/${girlImg}.webp`, '粉衣少女小桃', 'portrait-girl', 'portrait-girl-wrap', '小桃 · 挑战者'),
-    h('div', { class: 'fighter-name-row' }, h('strong', { text: state.profile?.nickname || '小桃' }), h('span', { class: 'tag tag-pink', text: `连击 ${b.combo || 0}` })),
+    portraitCard(`assets/characters/${heroImg}.webp`, '蓝白校服少年小舟', 'portrait-hero', 'portrait-hero-wrap', '小舟 · 挑战者'),
+    h('div', { class: 'fighter-name-row' }, h('strong', { text: state.profile?.nickname || '小舟' }), h('span', { class: 'tag tag-pink', text: `连击 ${b.combo || 0}` })),
     h(
       'div',
       { class: 'hp-row' },
-      h('progress', { id: 'player-hp-bar', max: b.playerHpMax || 100, value: b.playerHp ?? 100, 'aria-label': '小桃心态生命值' }),
+      h('progress', { id: 'player-hp-bar', max: b.playerHpMax || 100, value: b.playerHp ?? 100, 'aria-label': '小舟心态生命值' }),
       h('span', { class: 'hp-number', text: `${b.playerHp ?? 0}/${b.playerHpMax ?? 100}` }),
     ),
     h(
@@ -3279,7 +3277,7 @@ function renderResultBlock(b) {
         h(
           'div',
           { class: 'grid-2' },
-          portraitCard(`assets/characters/${outcome === 'win' ? 'girl-happy' : 'girl-neutral'}.webp`, '小桃结算表情', 'portrait-girl', 'portrait-girl-wrap', outcome === 'win' ? '烟花为你升起' : '下局再战'),
+          portraitCard(`assets/characters/${outcome === 'win' ? 'hero-happy' : 'hero-neutral'}.webp`, '小舟结算表情', 'portrait-hero', 'portrait-hero-wrap', outcome === 'win' ? '烟花为你升起' : '下局再战'),
           portraitCard(
             `assets/characters/${outcome === 'lose' ? 'boss-happy' : 'boss-hit'}.webp`,
             '做题王结算表情',
@@ -3297,17 +3295,17 @@ function renderResultBlock(b) {
           { class: 'story-banner stack' },
           h('h2', { text: allCleared ? '真结局 · 超越标准答案的人' : outcome === 'win' ? '本章战后台词' : '战后复盘对白' }),
           storyLines.map((line, idx) => {
-            const isGirl = idx % 2 === 0;
+            const isHero = idx % 2 === 0;
             return h(
               'div',
               { class: 'dialogue-box' },
               portraitCard(
-                isGirl ? 'assets/characters/girl-happy.webp' : 'assets/characters/boss-neutral.webp',
-                isGirl ? '小桃' : '做题王',
-                isGirl ? 'portrait-girl' : 'portrait-boss-neutral',
-                isGirl ? 'portrait-girl-wrap' : 'portrait-boss-wrap',
+                isHero ? 'assets/characters/hero-happy.webp' : 'assets/characters/boss-neutral.webp',
+                isHero ? '小舟' : '做题王',
+                isHero ? 'portrait-hero' : 'portrait-boss-neutral',
+                isHero ? 'portrait-hero-wrap' : 'portrait-boss-wrap',
               ),
-              h('div', {}, h('strong', { class: isGirl ? 'tag tag-pink' : 'tag tag-cyan', text: isGirl ? '小桃' : '做题王' }), h('p', { text: line })),
+              h('div', {}, h('strong', { class: isHero ? 'tag tag-pink' : 'tag tag-cyan', text: isHero ? '小舟' : '做题王' }), h('p', { text: line })),
             );
           }),
           allCleared
@@ -3545,7 +3543,7 @@ function renderRecords() {
       h(
         'div',
         { class: 'page-top' },
-        h('div', {}, h('p', { class: 'eyebrow', text: '战绩 · 错题 · 成长' }), h('h1', { text: '战绩图鉴' }), h('p', { text: `玩家 ${p.nickname || '小桃'} · 只记录本机对战与自习成长，不伪造线上排行榜。` })),
+        h('div', {}, h('p', { class: 'eyebrow', text: '战绩 · 错题 · 成长' }), h('h1', { text: '战绩图鉴' }), h('p', { text: `玩家 ${p.nickname || '小舟'} · 只记录本机对战与自习成长，不伪造线上排行榜。` })),
         h(
           'div',
           { class: 'btn-row' },
@@ -3696,9 +3694,9 @@ function renderSettings() {
     h(
       'div',
       { class: 'field' },
-      h('label', { for: 'nickname-input', text: '玩家昵称（1～16 字，默认小桃）' }),
+      h('label', { for: 'nickname-input', text: '玩家昵称（1～16 字，默认小舟）' }),
       h('div', { class: 'key-input-row' },
-        h('input', { id: 'nickname-input', type: 'text', maxlength: '16', value: p.nickname || '小桃' }),
+        h('input', { id: 'nickname-input', type: 'text', maxlength: '16', value: p.nickname || '小舟' }),
         h('button', { type: 'button', class: 'btn btn-ghost', 'data-action': 'save-nickname', text: '保存昵称' })),
     ),
     h('label', { class: 'check-row' },
@@ -3751,7 +3749,7 @@ function renderSettings() {
     h(
       'div',
       { class: 'panel-head' },
-      h('div', {}, h('h2', { text: '素材说明 / 关于' }), h('p', { text: '含 BV 号、UP 主署名、裁剪方式与内部评审授权边界。公开上线前必须替换授权原创美术。' })),
+      h('div', {}, h('h2', { text: '素材说明 / 关于' }), h('p', { text: '人物与场景均为原创 AI 水墨插画（v1.1.0 起不再使用任何参考视频截图），附开源授权边界与玩法参考说明。' })),
       h('button', { type: 'button', class: 'btn btn-gold', 'data-action': 'open-assets', text: '打开素材说明弹窗' }),
     ),
     h('details', { class: 'disclosure', id: 'asset-inline-details' },
@@ -3856,14 +3854,14 @@ function openStoryDialogueModal(chapter, onDone) {
   const renderLine = () => {
     const line = lines[index] || { side: 'narrator', speaker: '旁白', text: '' };
     const side = line.side === 'girl' || line.side === 'boss' ? line.side : 'narrator';
-    const speaker = line.speaker || (side === 'girl' ? '小桃' : side === 'boss' ? '做题王' : '旁白');
+    const speaker = line.speaker || (side === 'girl' ? '小舟' : side === 'boss' ? '做题王' : '旁白');
     const imgSrc = side === 'girl'
-      ? 'assets/characters/girl-neutral.webp'
+      ? 'assets/characters/hero-neutral.webp'
       : side === 'boss'
         ? 'assets/characters/boss-neutral.webp'
         : 'assets/bg/classroom-fireworks.webp';
-    const posClass = side === 'girl' ? 'portrait-girl' : side === 'boss' ? 'portrait-boss-neutral' : 'portrait-boss';
-    const wrapClass = side === 'boss' ? 'portrait-boss-wrap' : side === 'girl' ? 'portrait-girl-wrap' : 'portrait-boss-wrap';
+    const posClass = side === 'girl' ? 'portrait-hero' : side === 'boss' ? 'portrait-boss-neutral' : 'portrait-boss';
+    const wrapClass = side === 'boss' ? 'portrait-boss-wrap' : side === 'girl' ? 'portrait-hero-wrap' : 'portrait-boss-wrap';
     prevBtn.disabled = index === 0;
     nextBtn.textContent = index >= lines.length - 1 ? '展开战书 · 开始挑战' : '下一句';
     inner.replaceChildren(
@@ -4114,7 +4112,7 @@ function openImportPreviewModal(payload, filename) {
     body: h('div', { class: 'stack' },
       h('p', { text: `文件：${filename}` }),
       h('div', { class: 'note-block' },
-        h('p', { text: `存档昵称：${p.nickname || '小桃'} · 存档积分：${p.rating ?? '默认'} · 存档已玩场次：${stats.played || 0}` }),
+        h('p', { text: `存档昵称：${p.nickname || '小舟'} · 存档积分：${p.rating ?? '默认'} · 存档已玩场次：${stats.played || 0}` }),
         h('p', { text: `错题条目：${wrongCount} · 徽章：${badgeCount} · 历史场次记录：${Array.isArray(p.runs) ? p.runs.length : 0}` })),
       h('label', { class: 'check-row' }, mergeRadio, h('span', { text: '合并导入（推荐）：合并错题、徽章、剧情解锁与统计数据，保留本机当前积分。' })),
       h('label', { class: 'check-row' }, replaceRadio, h('span', { text: '完全替换：用存档覆盖本机档案（服务端档案版本号仍会递增防冲突）。' })),
@@ -4135,7 +4133,7 @@ function openEndingModal() {
     body: h('div', { class: 'stack' },
       h('p', { text: '烟花落进教室，照亮了试卷，也照亮了纸面之外的你们。标准答案仍是尺子，但握笔的人已经有了自己的光。' }),
       ...lines.map((line) => h('div', { class: 'dialogue-box' },
-        portraitCard('assets/characters/girl-happy.webp', '小桃与烟花', 'portrait-girl', 'portrait-girl-wrap'),
+        portraitCard('assets/characters/hero-happy.webp', '小舟与烟花', 'portrait-hero', 'portrait-hero-wrap'),
         h('p', { text: line }))),
       state.profile?.story?.endingSeen
         ? h('span', { class: 'tag tag-gold', text: '结局已收藏 ✓' })
@@ -4830,7 +4828,7 @@ function initFileMode() {
       'div',
       { class: 'offline-wrap stack' },
       h('p', { class: 'eyebrow', text: '本机服务连接指引' }),
-      h('h1', { text: '粉衣少女挑战做题王' }),
+      h('h1', { text: '挑战做题王' }),
       h('p', { text: '你正在直接打开本地 HTML 文件（file://）。题库、判分与自习数据由本机 Python 服务提供，需要先启动它。' }),
       h('div', { class: 'notice-banner' },
         h('strong', { text: '请先双击游戏文件夹中的「启动游戏.cmd」' }),

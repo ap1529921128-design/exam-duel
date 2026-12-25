@@ -127,7 +127,7 @@ class DuelServiceTests(unittest.TestCase):
     def test_bootstrap_profile_catalog_and_redaction(self):
         data = self.call('duel_bootstrap')
         self.assertEqual(data['profile']['rating'], 1200)
-        self.assertEqual(data['profile']['nickname'], '小桃')
+        self.assertEqual(data['profile']['nickname'], '小舟')
         self.assertIsNone(data['activeBattle'])
         self.assertEqual(sum(p['questionCount'] for p in data['packs']), 136)
         self.assertEqual(
@@ -474,7 +474,7 @@ class DuelServiceTests(unittest.TestCase):
             self.call('duel_import', payload={'app': 'wrong'}, mode='replace', confirm=True, rev=before['revision'])
         with self.assertRaises(ValueError):
             self.call('duel_import', payload={'app': 'exam-duel', 'version': 1, 'profile': {'nickname': '导入名'}}, mode='replace', confirm=False, rev=before['revision'])
-        self.assertEqual(self.call('duel_bootstrap')['profile']['nickname'], '小桃')
+        self.assertEqual(self.call('duel_bootstrap')['profile']['nickname'], '小舟')
         exp = self.call('duel_export')
         self.assertEqual(exp['app'], 'exam-duel')
         self.assertEqual(exp['version'], 1)
@@ -570,7 +570,7 @@ class GameHttpTests(unittest.TestCase):
         self.assertEqual(self.get('/duel.js')[0], 200)
         self.assertEqual(self.get('/duel.css')[0], 200)
         self.assertEqual(self.get('/assets/icon.svg')[0], 200)
-        st, hd, raw = self.get('/assets/characters/girl-neutral.webp')
+        st, hd, raw = self.get('/assets/characters/hero-neutral.webp')
         self.assertEqual(st, 200)
         self.assertEqual(hd['Content-Type'], 'image/webp')
         self.assertTrue(raw.startswith(b'RIFF'))
