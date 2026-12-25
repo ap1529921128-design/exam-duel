@@ -1,0 +1,61 @@
+MIT License with Non-Commercial Restriction (MIT-NC)
+
+Copyright (c) 2026 ap1529921128-design
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files created by the copyright
+holder (the "Software"), to use, copy, modify, merge, publish, and distribute
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+1. Non-Commercial Use Only. The rights granted above apply solely to
+   non-commercial purposes, including personal study, classroom practice,
+   teaching, and non-profit academic or research use. Commercial use of any
+   kind is prohibited without the prior written permission of the copyright
+   holder. Commercial use includes, without limitation:
+     (a) selling, renting, or licensing the Software or derivative works for a
+         fee or other commercial advantage;
+     (b) using the Software in paid services, commercial hosting, SaaS, or
+         commercial application backends;
+     (c) bundling the Software into paid courses, paid training products, or
+         monetized distributions;
+     (d) incorporating the Software or substantial parts of it into a
+         commercial product or service.
+
+2. Notice Preservation. The above copyright notice and this permission notice
+   (including the Non-Commercial Use Only restriction and the Third-Party
+   Materials exclusion below) shall be included in all copies or substantial
+   portions of the Software.
+
+3. Third-Party Materials Exclusion. Third-party materials bundled in this
+   repository or its release archives are NOT licensed under this license and
+   remain under the rights and restrictions of their respective rights
+   holders. This includes, without limitation, the ten .webp character and
+   background images under web/assets/ (cropped from the third-party video
+   BV1rpUVzyENc; see web/assets/ASSETS.md) and screenshots in QA截图/ that
+   contain those images. Those materials are provided solely for internal
+   review and testing; you must obtain authorization from the original rights
+   holders or replace them with properly licensed assets before any public
+   commercial or long-term distribution.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+中文说明（与上方英文条款一致，便于阅读）：
+
+1. 本协议为「MIT-NC」：在 MIT 宽松许可的基础上增加「仅限非商业用途」限制。
+   个人学习、课堂练习、非营利教学/研究可自由使用、复制、修改与再分发。
+   未经著作权人事先书面许可，禁止任何形式的商业使用（售卖软件或衍生品、
+   付费托管/SaaS、打包进付费课程或商业化产品等）。
+2. 复制或分发本项目自有代码时，必须保留上方版权信息与完整协议条款。
+3. 第三方素材（尤其是 web/assets/ 下取自第三方视频 BV1rpUVzyENc 的 10 张
+   WebP 截图裁切，以及包含这些画面的 QA截图/）不随本协议授权，版权仍归原
+   权利人所有，仅供内部评审测试使用。公开发布或商用前请取得授权或替换为
+   已授权原创素材。
+4. 软件按「现状」提供，不附带任何明示或默示担保。

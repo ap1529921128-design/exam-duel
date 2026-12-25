@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>考前复习突击小助手 · 界面评审稿</title>
+<style>
+  :root {
+    --paper: #fafaf8;
+    --ink: #0a0a0a;
+    --accent: #002fa7;
+    --soft: #f0f0ee;
+    --line: #d4d4d2;
+    --muted: #595957;
+    --mono: "IBM Plex Mono", Consolas, monospace;
+    --gutter: clamp(30px, 5vw, 78px);
+    color: var(--ink);
+    background: var(--paper);
+    font: 16px/1.65 Inter, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  * { box-sizing: border-box; }
+  body, h1, h2, h3, p, ol, ul, figure, fieldset, dl, dd { margin: 0; }
+  fieldset, legend, ol, ul { border: 0; padding: 0; }
+  fieldset { min-width: 0; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, summary:focus-visible, label:has(input:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  a.action:focus-visible { outline-color: currentColor; }
+  a:hover, summary:hover { text-decoration: underline; text-underline-offset: .22em; }
+  strong, b, h2, h3 { font-weight: 600; }
+  .shell { width: min(88%, 1216px); margin-inline: auto; }
+  .masthead { border-bottom: 1px solid var(--ink); }
+  .masthead .shell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    min-height: 80px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+  .mark {
+    width: 28px;
+    height: 29px;
+    display: inline-block;
+    background: var(--accent);
+    border-left: 5px double var(--paper);
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+  }
+  nav { display: flex; align-self: stretch; gap: clamp(15px, 2.3vw, 42px); }
+  nav a {
+    display: flex;
+    align-items: center;
+    position: relative;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  body:not(:has(main section:target)) [href="#home"].tab,
+  body:has(#home:target) .tab[href="#home"],
+  body:has(#quick:target) .tab[href="#quick"],
+  body:has(#guided:target) .tab[href="#guided"],
+  body:has(#exam:target) .tab[href="#exam"],
+  body:has(#review:target) .tab[href="#review"] {
+    color: var(--accent);
+    border-bottom: 3px solid;
+    padding-top: 3px;
+  }
+  .sample { font-size: 13px; color: var(--muted); }
+  main > section { display: none; scroll-margin-top: 155px; }
+  main > section:target, main:not(:has(section:target)) #home { display: block; }
+  main { padding: clamp(28px,3.6vw,52px) 0 64px; }
+  .page-top { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
+  h1 { font-size: clamp(32px, 3.2vw, 46px); font-weight: 400; letter-spacing: -.035em; line-height: 1.27; }
+  h2 { font-size: 21px; line-height: 1.45; }
+  h3 { font-size: 17px; line-height: 1.6; }
+  .eyebrow { font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
+  .context { color: var(--muted); font-size: 15px; }
+  .days { font-weight: 300; font-size: 36px; line-height: 1.15; margin: 0 5px; color: var(--ink); }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--gutter);
+    align-items: start;
+  }
+  .body-grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+  .ruled { border-top: 2px solid var(--ink); padding-top: 19px; }
+  .line-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .meta, .note { color: var(--muted); font-size: 14px; line-height: 1.7; }
+  .meta { font-family: var(--mono); letter-spacing: .03em; }
+  .blue { color: var(--accent); }
+  .action {
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 22px;
+    padding: 13px 19px;
+    background: var(--accent);
+    color: white;
+    min-height: 51px;
+    line-height: 1.45;
+    font-weight: 500;
+  }
+  .action::after { content: "→"; font-weight: 400; font-size: 23px; line-height: 1; }
+  .action:hover { color: white; background: var(--ink); text-decoration: none; }
+  .wide { width: 100%; }
+  .switch { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; margin-top: 26px; }
+  .switch > a:not(.action), .line-link { border-bottom: 1px solid currentColor; font-size: 15px; }
+  .switch > a:not(.action):hover, .line-link:hover { color: var(--accent); text-decoration: none; }
+  details { border-top: 1px solid var(--line); margin-top: 20px; }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    list-style: none;
+    padding: 14px 0;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font: 20px/1.2 var(--mono); }
+  details[open] summary::after { content: "−"; }
+  details p + p { margin-top: 10px; }
+  .hero { align-items: stretch; }
+  .scoreblock { display: flex; flex-direction: column; }
+  .score {
+    display: flex;
+    align-items: baseline;
+    color: var(--accent);
+    padding: 20px 0 22px;
+    gap: 16px;
+  }
+  .num-mega {
+    font-family: "Noto Sans SC", "Segoe UI Light", Inter, sans-serif;
+    font-weight: 200;
+    letter-spacing: -.07em;
+    font-size: clamp(100px, 10vw, 142px);
+    line-height: .95;
+  }
+  .scale { font-weight: 400; letter-spacing: -.03em; color: var(--muted); font-size: 24px; }
+  .metrics { display: grid; grid-template-columns: 1fr 1fr 1.4fr; margin-top: auto; padding-top: 15px; border-top: 1px solid var(--line); }
+  dt { font-size: 14px; color: var(--muted); }
+  dd { font-size: 30px; font-weight: 400; letter-spacing: -.03em; line-height: 1.55; }
+  .start {
+    background: var(--accent);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(25px, 2.75vw, 42px);
+    gap: 15px;
+  }
+  .start .line-heading { font-size: 14px; }
+  .start h2 { margin-top: 14px; font-size: clamp(36px,3.35vw,52px); letter-spacing: -.02em; font-weight: 300; }
+  .start p { font-size: 15px; max-width: 27em; margin-bottom: 16px; text-wrap: balance; }
+  .start .action { margin-top: auto; color: var(--accent); background: white; }
+  .start .action:hover { color: white; background: var(--ink); }
+  .start .action:focus-visible { outline-color: white; }
+  .bottom { margin-top: 42px; }
+  .chart { margin-top: 23px; display: grid; gap: 19px; }
+  .bar { display: grid; grid-template-columns: 72px 1fr 65px; align-items: center; gap: 14px; font-size: 15px; }
+  .bar strong { font: 16px/1.3 var(--mono); text-align: right; }
+  meter { display: block; width: 100%; height: 12px; border: 0; background: var(--soft); appearance: none; }
+  meter::-webkit-meter-bar { background: var(--soft); height: 12px; border: none; border-radius: 0; }
+  meter::-webkit-meter-optimum-value { background: var(--accent); }
+  meter::-moz-meter-bar { background: var(--accent); }
+  .listing { list-style: none; margin-top: 10px; }
+  .listing li { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .listing li:last-child { border-bottom: none; }
+  .listing .note { text-align: right; }
+  .account { margin-top: 24px; border-top: 1px solid var(--ink); }
+  .account .listing { margin: 0; }
+  .prompt { margin: 21px 0 24px; font-size: clamp(20px, 1.65vw, 25px); line-height: 1.8; font-weight: 400; text-wrap: balance; }
+  .question-choices { display: grid; gap: 10px; }
+  .question-choices label, .confidence label {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 18px;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    position: relative;
+  }
+  input[type="radio"] { opacity: 0; position: absolute; width: 1px; height: 1px; }
+  .question-choices label:has(:checked) { border-color: var(--accent); color: var(--accent); }
+  .question-choices label:has(:checked)::after { content: "✓"; margin-left: auto; font-weight: 600; }
+  .question-choices label:hover, .confidence label:hover { border-color: var(--accent); }
+  .letter { font: 16px var(--mono); min-width: 19px; border-right: 1px solid var(--line); padding-right: 15px; }
+  .confidence { margin-top: 25px; display: grid; gap: 8px; grid-template-columns: repeat(4, 1fr); }
+  .confidence legend { margin-bottom: 12px; font-size: 14px; }
+  .confidence label { justify-content: center; font-size: 15px; padding: 12px 5px; }
+  .confidence label:has(:checked) { color: white; background: var(--accent); border-color: var(--accent); }
+  .feedback, .answerline, .grading-note { background: var(--soft); padding: 20px 22px; }
+  .feedback { margin-top: 18px; }
+  .feedback h3, .grading-note h3 { margin-bottom: 8px; }
+  .feedback p, .grading-note p { font-size: 15px; line-height: 1.85; }
+  .feedback, .feedback .right, .feedback .wrong, .feedback .pass,
+  .feedback .empty, .feedback .advice, .feedback .evidence { display: none; }
+  #quick:has(.confidence input:checked) .feedback,
+  #quick:not(:has(.question-choices :checked, #skip:checked)) .empty,
+  #quick:has(.question-choices :checked, #skip:checked) .evidence,
+  #quick:has(#return:checked):not(:has(#skip:checked)) .right,
+  #quick:has(.question-choices :checked):not(:has(#return:checked, #skip:checked)) .wrong,
+  #quick:has(#certain:checked) .certain,
+  #quick:has(#unsure:checked) .unsure,
+  #quick:has(#guess:checked) .guess,
+  #quick:has(#skip:checked) .pass { display: block; }
+  .advice { margin-top: 6px; }
+  .steps { list-style: none; margin: 12px 0 0; }
+  .steps li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .steps span { font-size: 14px; display: block; }
+  .steps li.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .steps strong { display: block; margin-bottom: 4px; }
+  .filled { margin-top: 12px; padding: 14px 16px; background: white; border-bottom: 1px solid var(--ink); font-size: 19px; line-height: 1.8; }
+  .filled small { font-size: 15px; color: var(--muted); }
+  .lines { line-height: 2; font-size: 17px; }
+  .lines p { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .sheet { margin-top: 30px; }
+  .rubric { margin-top: 11px; }
+  .rubric div { display: grid; grid-template-columns: 1fr auto; row-gap: 3px; column-gap: 10px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .rubric dt { color: inherit; font-size: 16px; font-weight: 500; }
+  .rubric dd { grid-row: 1; grid-column: 2; font: 17px/1.6 var(--mono); letter-spacing: 0; }
+  .rubric .explain { font: 14px/1.7 Inter, "Noto Sans SC", "Microsoft YaHei",sans-serif; color: var(--muted); grid-row: 2; grid-column: 1 / -1; }
+  .rubric .miss dt, .rubric .miss .explain { color: var(--accent); }
+  .quiet { color: var(--muted); }
+  .inline-gap { margin-top: 15px; }
+  @media (max-width: 1050px) {
+    .shell { width: 92%; }
+    .masthead .shell { flex-wrap: wrap; gap: 0; padding-top: 21px; }
+    nav { order: 3; width: 100%; height: 54px; justify-content: space-between; margin-top: 6px; gap: 6px; }
+    main > section { scroll-margin-top: 140px; }
+    .body-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+  }
+  @media (max-width: 760px) {
+    .shell { width: calc(100% - 40px); }
+    .split { grid-template-columns: minmax(0,1fr); gap: 30px; }
+    .brand { font-size: 16px; gap: 8px; }
+    .mark { width: 21px; height: 22px; }
+    .sample { font-size: 12px; }
+    .masthead .shell { padding-top: 17px; }
+    nav { height: 50px; }
+    nav a { font-size: 14px; }
+    .page-top { margin-bottom: 24px; flex-wrap: wrap; row-gap: 10px; }
+    .days { font-size: 24px; }
+    .score { padding: 12px 0 18px; }
+    .num-mega { font-size: 82px; }
+    dd { font-size: 25px; }
+    .start { gap: 10px; }
+    .start h2 { margin-top: 3px; }
+    .start p { margin-bottom: 8px; }
+    .bottom { margin-top: 32px; }
+    .prompt { margin: 18px 0 20px; }
+    .bar { grid-template-columns: 60px 1fr 60px; gap: 10px; }
+    .bar strong { font-size: 14px; }
+    .rubric .explain { font-size: 15px; }
+    .switch { gap: 14px; }
+    h2 { font-size: 19px; }
+  }
+  @media (max-width: 420px) {
+    .shell { width: calc(100% - 32px); }
+    .brand { font-size: 15px; }
+    .sample { font-size: 11px; }
+    nav a { font-size: 13px; }
+    h1 { font-size: 29px; }
+    .confidence { grid-template-columns: 1fr 1fr; }
+    .line-heading { gap: 7px; }
+    .meta { font-size: 13px; }
+    .metrics { grid-template-columns: 1fr 1fr 1.35fr; }
+    .listing li { font-size: 15px; gap: 8px; }
+    .feedback, .grading-note, .answerline { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="shell">
+    <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>考前复习突击小助手</a>
+    <nav aria-label="界面评审">
+      <a class="tab" href="#home">今日看板</a>
+      <a class="tab" href="#quick">单位快练</a>
+      <a class="tab" href="#guided">拆题训练</a>
+      <a class="tab" href="#exam">独立作答</a>
+      <a class="tab" href="#review">判卷复盘</a>
+    </nav>
+    <span class="sample">评审稿　/　示例数据</span>
+  </div>
+</header>
+<main class="shell">
+  <section id="home" aria-labelledby="title-home">
+    <div class="page-top">
+      <div>
+        <p class="eyebrow">突击模式</p>
+        <h1 id="title-home">单位业务考试</h1>
+      </div>
+      <p class="context">距离考试还有 <span class="days">7</span> 天</p>
+    </div>
+    <div class="split hero">
+      <div class="ruled scoreblock">
+        <div class="line-heading">
+          <h2>当前估分</h2>
+          <span class="note">根据近期独立作答估算</span>
+        </div>
+        <div class="score"><span class="num-mega">72</span><span class="scale">/ 100</span></div>
+        <dl class="metrics">
+          <div><dt>目标分</dt><dd>85</dd></div>
+          <div><dt>还差</dt><dd>13 分</dd></div>
+          <div><dt>考试日预估</dt><dd>79–87</dd></div>
+        </dl>
+      </div>
+      <div class="start">
+        <div class="line-heading"><span>今日建议</span><span>约 5 分钟</span></div>
+        <h2>先练 3 题</h2>
+        <p>上次有两道题拿不准，另有一道错题到了复习时间。先从单据复核开始。</p>
+        <a href="#quick" class="action">立即开练</a>
+      </div>
+    </div>
+    <div class="split bottom">
+      <div class="ruled">
+        <div class="line-heading"><h2>按题型看得分</h2><span class="note">估分 / 满分</span></div>
+        <figure class="chart" aria-label="分题型得分率">
+          <div class="bar"><span>客观题</span><meter min="0" value="48" max="60" aria-label="客观题 80%">80%</meter><strong>48 / 60</strong></div>
+          <div class="bar"><span>填空题</span><meter min="0" value="12" max="20" aria-label="填空题 60%">60%</meter><strong>12 / 20</strong></div>
+          <div class="bar"><span>简答题</span><meter min="0" value="12" max="20" aria-label="简答题 60%">60%</meter><strong>12 / 20</strong></div>
+        </figure>
+        <details>
+          <summary>估分依据与变化</summary>
+          <p class="note">近期独立作答中，客观题得分率为 80%，填空和简答各为 60%。按本卷分值折算，48 + 12 + 12 = 72 分。</p>
+          <p class="note">考试日区间演示了每天训练 30 分钟的情形。区间会随独立复测、剩余时间和实际训练量调整。</p>
+        </details>
+      </div>
+      <div class="ruled">
+        <div class="line-heading"><h2>优先复习</h2><span class="note">本组 3 题</span></div>
+        <ul class="listing">
+          <li><strong>单据复核</strong><span class="note">答错过，今天复测</span></li>
+          <li><strong>材料补交</strong><span class="note">上次猜对</span></li>
+          <li><strong>移交顺序</strong><span class="note">容易混淆</span></li>
+        </ul>
+        <a class="line-link" href="#quick">从第一题开始</a>
+      </div>
+    </div>
+    <details class="account" open>
+      <summary>近期练习与掌握情况</summary>
+      <div class="split">
+        <ul class="listing">
+          <li>近三组独立首答正确率<span class="meta">60% → 70% → 80%</span></li>
+          <li>已独立验证的考点<span class="meta">12 / 20</span></li>
+          <li>今天待复测<span class="note">3 个考点</span></li>
+        </ul>
+        <ul class="listing">
+          <li>主要失分原因<span class="note">漏写复核条件</span></li>
+          <li>每 10 分钟完成<span class="note">平均 6 题</span></li>
+          <li>上次练习<span class="note">昨天 · 单据流转</span></li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section id="quick" aria-labelledby="title-quick">
+    <div class="page-top">
+      <div>
+        <p class="eyebrow">单位业务考试　/　错题复测</p>
+        <h1 id="title-quick">单据复核</h1>
+      </div>
+      <p class="context">本组第 1 题，共 3 题</p>
+    </div>
+    <div class="split body-grid">
+      <div class="ruled">
+        <div class="line-heading"><h2>单项选择</h2><span class="meta">2 分</span></div>
+        <p class="prompt" id="stem">小周提交了一份登记单。附件齐全，经办人已签字，复核人一栏空着。按本次演练流程，归档前应怎么处理？</p>
+        <fieldset class="question-choices" aria-labelledby="stem">
+          <label><input type="radio" name="choice"><span class="letter">A</span>先归档，下月统一补签</label>
+          <label><input type="radio" name="choice" id="return"><span class="letter">B</span>退回复核，签字齐全后归档</label>
+          <label><input type="radio" name="choice"><span class="letter">C</span>请经办人在复核栏代签</label>
+          <label><input type="radio" name="choice"><span class="letter">D</span>把本次登记作废</label>
+        </fieldset>
+        <fieldset class="confidence">
+          <legend>你有多大把握？选择后查看反馈</legend>
+          <label><input type="radio" name="confidence" id="certain">很确定</label>
+          <label><input type="radio" name="confidence" id="unsure">没把握</label>
+          <label><input type="radio" name="confidence" id="guess">纯蒙的</label>
+          <label><input type="radio" name="confidence" id="skip">完全不会</label>
+        </fieldset>
+        <div class="feedback" aria-live="polite">
+          <p class="empty">请先选择答案，也可以选“完全不会”查看讲解。</p>
+          <div class="right">
+            <h3 class="blue">答对了　2 / 2</h3>
+            <p class="advice certain">这次你能独立判断。下次延长间隔，再换个情境抽查。</p>
+            <p class="advice unsure">稍后换一道题，再检查你能否说清归档条件。</p>
+            <p class="advice guess">这 2 分计入本次得分。因为你选了“纯蒙的”，这个考点仍待验证。稍后换一道题独立复测。</p>
+          </div>
+          <div class="wrong">
+            <h3 class="blue">应选 B　0 / 2</h3>
+            <p class="advice certain">这次判断和你预想的有出入。下一题先辨认材料齐全与复核完成的区别。</p>
+            <p class="advice unsure">下一轮把两个相似情境放在一起，找出决定能否归档的条件。</p>
+            <p class="advice guess">先按示例走一遍单据流转过程，再做一道相似题。</p>
+          </div>
+          <h3 class="pass blue">先看复核要求，稍后再练</h3>
+          <div class="evidence">
+            <p>附件齐全只能说明材料完整，归档还需复核人签字。</p>
+            <details>
+              <summary>查看演练依据</summary>
+              <p>自编情境《单据流转练习》规定，缺少复核签字的登记单应退回复核，签字齐全后才能归档。</p>
+            </details>
+          </div>
+        </div>
+      </div>
+      <aside class="ruled">
+        <h2>本组安排</h2>
+        <ol class="steps">
+          <li class="active"><strong>单据复核</strong><span>上次很确定，却答错了</span></li>
+          <li><strong>材料补交</strong><span class="quiet">换个情境再试</span></li>
+          <li><strong>移交顺序</strong><span class="quiet">看能否独立说完整</span></li>
+        </ol>
+        <p class="note inline-gap">这里可试选答案和信心。题目使用自编业务规则。</p>
+        <div class="switch">
+          <a href="#home">回到看板</a><a href="#guided" class="line-link">看中会拆题示例 →</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section id="guided" aria-labelledby="title-guided">
+    <div class="page-top">
+      <div>
+        <p class="eyebrow">中级会计　/　财务管理　/　拆题训练</p>
+        <h1 id="title-guided">先写出第一步</h1>
+      </div>
+      <span class="context">当前有引导</span>
+    </div>
+    <div class="split body-grid">
+      <div class="ruled">
+        <h2>已知利润目标，求销量</h2>
+        <p class="prompt">某产品单价 60 元，单位变动成本 40 元，每月固定成本 20,000 元。要实现 4,000 元月利润，每月要卖多少件？</p>
+        <div class="answerline">
+          <h3>每多卖一件，能用来弥补固定成本和实现利润的金额是多少？</h3>
+          <div class="filled">60 − 40 = 20 <small>元 / 件</small></div>
+          <p class="note inline-gap">示例作答正确。每件提供 20 元，下一步要确定一共需要多少元。</p>
+        </div>
+        <details>
+          <summary>继续拆解，查看后两步</summary>
+          <p>要覆盖固定成本并实现目标利润，需要 20,000 + 4,000 = 24,000 元。</p>
+          <p>销量为 24,000 ÷ 20 = 1,200 件。代回计算，1,200 × 20 − 20,000 = 4,000 元。</p>
+        </details>
+        <details>
+          <summary>反过来想，若只能卖 1,000 件呢？</summary>
+          <p>1,000 × 20 − 20,000 = 0 元。恰好弥补固定成本，距离目标利润还差 4,000 元。</p>
+        </details>
+      </div>
+      <aside class="ruled">
+        <h2>从识题到得分</h2>
+        <ol class="steps">
+          <li><strong>识别目标</strong><span class="quiet">已看出本题要求销量</span></li>
+          <li class="active"><strong>分步列式</strong><span>找到第一步，再补上数量关系</span></li>
+          <li><strong>独立完成整题</strong><span class="quiet">换一道新题，撤掉提示</span></li>
+          <li><strong>复盘失分点</strong><span class="quiet">根据原答定位遗漏</span></li>
+        </ol>
+        <a class="action wide inline-gap" href="#exam">看独立考核</a>
+      </aside>
+    </div>
+  </section>
+
+  <section id="exam" aria-labelledby="title-exam">
+    <div class="page-top">
+      <div>
+        <p class="eyebrow">中级会计　/　财务管理　/　独立考核</p>
+        <h1 id="title-exam">独立完成一道新题</h1>
+      </div>
+      <span class="context">限时 10 分钟</span>
+    </div>
+    <div class="split body-grid">
+      <div class="ruled">
+        <div class="line-heading"><h2>计算分析题</h2><span class="meta">10 分</span></div>
+        <p class="prompt">某产品每件售价 80&nbsp;元，单位变动成本 50&nbsp;元，每月固定成本 36,000&nbsp;元。单价和单位成本固定，产品按整件出售。</p>
+        <p class="prompt">为使月利润达到 9,000&nbsp;元，至少需卖出多少件？写出关系式并代回验证。</p>
+        <div class="sheet">
+          <div class="line-heading"><h3>书面答卷</h3><span class="note">示例原答</span></div>
+          <div class="lines">
+            <p>每件能贡献 80 − 50 = 30 元。</p>
+            <p>合计需要 36,000 + 9,000 = 45,000 元。</p>
+            <p>至少卖 1,500 件。</p>
+          </div>
+        </div>
+      </div>
+      <aside class="ruled">
+        <h2>本次考核</h2>
+        <ul class="listing">
+          <li>题目<span class="note">未见整题</span></li>
+          <li>作答方式<span class="note">完整书面作答</span></li>
+          <li>解析<span class="note">交卷后查看</span></li>
+          <li>当前状态<span class="blue">待独立验证</span></li>
+        </ul>
+        <a class="action wide inline-gap" href="#review">提交示例答卷</a>
+        <details>
+          <summary>这次跳过会怎样？</summary>
+          <p class="note">这项能力仍为“待独立验证”。系统会在下一次有足够时间时安排另一道整题。</p>
+          <div class="switch"><a href="#guided">回到拆题训练</a></div>
+        </details>
+      </aside>
+    </div>
+  </section>
+
+  <section id="review" aria-labelledby="title-review">
+    <div class="page-top">
+      <div>
+        <p class="eyebrow">中级会计　/　财务管理　/　判卷复盘</p>
+        <h1 id="title-review">结果正确，漏了两步</h1>
+      </div>
+      <a href="#exam" class="line-link">查看原题与答卷</a>
+    </div>
+    <div class="split">
+      <div class="ruled">
+        <div class="line-heading"><h2>按得分点批改</h2><span class="note">演示评分细则</span></div>
+        <dl class="rubric">
+          <div><dt>算出每件贡献</dt><dd>2 / 2</dd><dd class="explain">原答写出了 80 − 50 = 30 元。</dd></div>
+          <div><dt>合并固定成本与目标利润</dt><dd>2 / 2</dd><dd class="explain">原答写出了 36,000 + 9,000 = 45,000 元。</dd></div>
+          <div class="miss"><dt>列出销量关系式</dt><dd>0 / 2</dd><dd class="explain">补上总额与每件贡献之间的关系，45,000 ÷ 30 = 1,500。</dd></div>
+          <div><dt>给出结果和单位</dt><dd>2 / 2</dd><dd class="explain">原答给出至少 1,500 件。</dd></div>
+          <div class="miss"><dt>代回验证</dt><dd>0 / 2</dd><dd class="explain">补上 1,500 × 30 − 36,000 = 9,000 元，核对目标利润。</dd></div>
+        </dl>
+        <details>
+          <summary>等价方程能得分吗？</summary>
+          <p>可以。以 q 表示销量，写出 (80 − 50) × q − 36,000 = 9,000，再正确求解和验算，也能展示完整推理。</p>
+        </details>
+      </div>
+      <aside class="ruled">
+        <div class="line-heading"><h2>独立得分</h2><span class="note">待再次验证</span></div>
+        <div class="score"><span class="num-mega">6</span><span class="scale">/ 10</span></div>
+        <div class="grading-note">
+          <h3>下次把这 4 分写出来</h3>
+          <p>你已经会算每件能贡献多少。下次在写出件数之前加一行算式，再把结果代回题目核对。</p>
+        </div>
+        <div class="switch"><a href="#guided" class="action wide">回看列式与验算</a></div>
+        <p class="note inline-gap">练完两步，再用一道未见整题独立复测。</p>
+      </aside>
+    </div>
+  </section>
+</main>
+</body>
+</html>

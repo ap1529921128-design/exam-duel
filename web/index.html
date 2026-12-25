@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1730">
+  <meta name="description" content="粉衣少女小桃挑战做题王：自习教室与五题一局限时问答对决网页游戏">
+  <title>粉衣少女挑战做题王</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./duel.css">
+  <script src="./duel.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#app-main">跳到主要内容</a>
+  <header class="app-header" id="app-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="粉衣少女挑战做题王 · 返回对战大厅">
+        <img class="brand-icon" src="./assets/icon.svg" alt="" width="40" height="40">
+        <span class="brand-text">
+          <strong>粉衣少女挑战做题王</strong>
+          <small>烟花与战书 · 自习教室</small>
+        </span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="主要功能">
+        <a href="#home" data-nav="home">对战大厅</a>
+        <a href="#study" data-nav="study">自习教室</a>
+        <a href="#records" data-nav="records">战绩图鉴</a>
+        <a href="#settings" data-nav="settings">设置</a>
+      </nav>
+      <div class="header-status">
+        <a class="battle-pill" id="active-battle-pill" href="#battle" hidden>继续对战</a>
+        <a class="rating-pill" id="header-rating" href="#records">1200 · 自习起步</a>
+      </div>
+    </div>
+  </header>
+  <div class="shell global-banner" id="global-banner" role="status" hidden></div>
+  <main class="app-main" id="app-main" tabindex="-1">
+    <section class="route-view" id="route-home" data-route="home" aria-label="对战大厅">
+      <div class="shell">
+        <div class="loading-card">
+          <p class="eyebrow">烟花与战书 · 五题一局</p>
+          <h1>粉衣少女挑战做题王</h1>
+          <p>粉衣少女「小桃」向班里的做题王递出战书。正在读取本地题库与自习进度…</p>
+          <noscript><p class="form-error">请启用 JavaScript 以运行本机网页游戏。</p></noscript>
+        </div>
+      </div>
+    </section>
+    <section class="route-view" id="route-battle" data-route="battle" aria-label="对战舞台" hidden>
+      <div class="shell"><div class="loading-card"><h1>对战舞台</h1><p>正在准备对战…</p></div></div>
+    </section>
+    <section class="route-view" id="route-records" data-route="records" aria-label="战绩图鉴" hidden>
+      <div class="shell"><div class="loading-card"><h1>战绩图鉴</h1><p>正在整理战绩与错题…</p></div></div>
+    </section>
+    <section class="route-view" id="route-settings" data-route="settings" aria-label="设置" hidden>
+      <div class="shell"><div class="loading-card"><h1>设置</h1><p>正在读取本机设置…</p></div></div>
+    </section>
+    <section class="route-view study-route" id="route-study" data-route="study" aria-label="自习教室" hidden>
+      <div class="study-shell">
+        <div class="study-toolbar">
+          <div>
+            <strong>自习教室</strong>
+            <span>原助手完整功能 · 掌握度与对战积分分开记录</span>
+          </div>
+          <div class="study-toolbar-actions">
+            <a class="btn btn-small btn-primary" href="#home">← 去挑战做题王</a>
+            <button type="button" class="btn btn-small btn-ghost" data-action="sync-wrong-study">错题送入自习</button>
+          </div>
+        </div>
+        <iframe id="study-frame" title="自习教室（原考前复习突击小助手）" data-src="/study.html"></iframe>
+      </div>
+    </section>
+  </main>
+  <footer class="app-footer" id="app-footer">
+    <div class="shell footer-inner">
+      <span>内部原型与人类开发评审版 · 自习与排位分开记录</span>
+      <div class="footer-links">
+        <button type="button" class="text-btn" data-action="open-rules">玩法规则</button>
+        <button type="button" class="text-btn" data-action="open-assets">素材说明</button>
+      </div>
+    </div>
+  </footer>
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  <div class="sr-only" id="live-region" aria-live="polite" aria-atomic="true"></div>
+  <div id="modal-root"></div>
+</body>
+</html>

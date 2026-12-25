@@ -1,0 +1,41 @@
+# Build outputs (released via GitHub Releases instead of git history)
+dist/
+vendor/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.venv-test/
+venv/
+*.egg-info/
+
+# Runtime databases, caches and local state (never commit personal data)
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.explanations.json
+*.port
+*.bak
+.wiki-cache.json
+
+# Local knowledge bases and raw source material (kept out of the public repo)
+/wiki/
+/raw/
+/personal.db*
+
+# Local environment / secrets
+.env
+.env.*
+*.key
+*.pem
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

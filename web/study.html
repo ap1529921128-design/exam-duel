@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>自习教室 · 粉衣少女挑战做题王</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <script src="./wiki.js" defer></script>
+  <script src="./explain.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell">
+      <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>自习教室</a>
+      <a class="study-back" href="./index.html#home" target="_top">← 返回对战大厅</a>
+      <nav aria-label="主要功能" id="nav"></nav>
+      <label id="switcher" hidden>
+        <span>试卷 / 素材库</span>
+        <select id="projects" aria-label="切换试卷或素材库">
+          <option value="" hidden disabled>请选择</option>
+          <optgroup id="exam-options" label="考试项目"></optgroup>
+          <optgroup id="library-options" label="素材库"></optgroup>
+        </select>
+      </label>
+    </div>
+  </header>
+  <div class="shell" id="notice" role="status" hidden></div>
+  <main class="shell" id="page" tabindex="-1">正在读取本地试卷…</main>
+</body>
+</html>
